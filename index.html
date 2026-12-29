@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Istiak Al Islam Zarif — Portfolio</title>
+<meta name="claude:search" content="Portfolio website of a filmmaker, designer and photographer. Browse portrait and landscape photo galleries, thumbnails and posters. Dark comic-style web-line look.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@400;500;700&family=Hind+Siliguri:wght@500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--ink:#f2f4fa;--mute:#9aa3b8;--red:#e3263a;--blue:#2457e6;--line:#1d2333}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Hanken Grotesk','Hind Siliguri',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#photos .panel>.ai{margin:0 0 12px;font-size:14px;color:var(--mute)}
+</style></head><body>
+<style>
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:18px;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;display:inline-block;padding:8px 0}nav div{display:flex;flex-wrap:wrap;gap:0 22px;color:var(--mute)}
+.hero{position:relative;padding-block:56px 72px}
+.web{position:absolute;width:min(420px,60vw);fill:none;stroke:#fff;stroke-opacity:.14;pointer-events:none}
+.web.tl{left:0;top:0}.web.tr{right:0;top:0;transform:scaleX(-1)}
+h1{font-size:clamp(48px,9vw,128px);text-shadow:4px 4px 0 var(--red),-3px -2px 0 var(--blue);text-wrap:balance;position:relative}
+.roles{font-weight:700;margin:22px 0 4px}.tag{font-family:'Hind Siliguri';font-size:22px;color:var(--mute);margin:0 0 22px}
+.btn{display:inline-block;padding:12px 26px;margin:0 8px 8px 0;text-decoration:none;font-weight:700;background:var(--red);border:2px solid var(--red)}
+.btn.alt{background:none;border-color:var(--blue)}
+.reveal{position:relative;aspect-ratio:16/9;margin-top:34px;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--blue);touch-action:pan-y;cursor:crosshair;--x:86%;--y:30%;--r:clamp(70px,14vw,170px)}
+.reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reveal .under{clip-path:circle(0 at var(--x) var(--y))}.reveal.on .under{clip-path:circle(var(--r) at var(--x) var(--y))}
+.reveal span{position:absolute;left:12px;bottom:10px;background:var(--bg);padding:2px 12px;font-size:14px}
+</style>
+<style>
+nav .tools{position:relative;align-items:center;gap:12px;flex-wrap:nowrap}
+.tools #curBtn{display:grid;place-items:center;width:38px;height:34px;background:#171c2e;border:1px solid var(--line);border-radius:8px;color:var(--ink);cursor:pointer}
+#curBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+#clock{color:var(--ink);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#curMenu{position:absolute;right:0;top:46px;z-index:20;width:min(372px,calc(100vw - 32px));box-sizing:border-box;padding:16px;background:#141826;border:1px solid #303750;border-radius:16px;box-shadow:0 18px 40px #000a;color:var(--ink)}
+#curMenu[hidden]{display:none}#curMenu small{display:block;color:var(--mute);margin-top:12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.opts button{font:inherit;font-size:12px;color:var(--ink);background:#1d2234;border:2px solid #303750;border-radius:12px;padding:0 0 8px;overflow:hidden;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:#4c86ff;background:#1b2a4d}
+.pv{display:block;position:relative;height:68px;margin-bottom:8px;background:radial-gradient(circle at 70% 20%,#1d4670,#0c1524)}
+.pv::after{content:"";position:absolute;left:24px;top:30px}
+.pv.classic::after{width:20px;height:26px;background:var(--arrow) center/contain no-repeat}
+.pv.star::after{width:24px;height:24px;background:#cfe9ff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.pv.ring::after{width:22px;height:22px;top:26px;border-radius:50%;border:2px solid #cfe0ff;background:radial-gradient(circle,#fff 0 3px,transparent 4px)}@media(max-width:820px){#curMenu{left:0;right:auto}}
+:root{--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='28' viewBox='0 0 22 28'%3E%3Cpath d='M2 2v20l5-4.500 3.500 8 4-1.800-3.500-7.700h7z' fill='black' stroke='white' stroke-width='2'/%3E%3C/svg%3E")}
+html.cur-classic body{cursor:var(--arrow) 2 2,auto}
+html.cur-star,html.cur-star *,html.cur-ring,html.cur-ring *{cursor:none!important}
+html.cur-star dialog *,html.cur-ring dialog *,html.cur-star dialog,html.cur-ring dialog{cursor:auto!important}
+html.cur-star :is(input,textarea,select),html.cur-ring :is(input,textarea,select){cursor:text!important}
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:100;display:none;border-radius:50%}
+html.cur-star .fx.s,html.cur-ring .fx.r,html.cur-ring .fx.d{display:block}
+.fx.s{width:30px;height:30px;margin:-15px;border-radius:0;background:radial-gradient(circle,#fff 0 12%,#8fd0ff 60%);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
+.fx.d{width:6px;height:6px;margin:-3px;background:#fff}
+.fx.r{width:34px;height:34px;margin:-19px;border:2px solid #cfe0ff;box-shadow:0 0 10px #4c86ff88;transition:width .2s,height .2s,margin .2s}
+.fx.r.big{width:54px;height:54px;margin:-29px;background:#4c86ff33}
+@media(pointer:coarse){#curBtn{display:none!important}.fx{display:none!important}}
+.ask{margin-top:36px;max-width:760px}.ask h3{margin:0 0 4px}
+#ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+#ask label{display:grid;gap:6px;font-size:14px;color:var(--mute);min-width:0}#ask .full{grid-column:1/-1}
+#ask input,#ask select,#ask textarea{font:inherit;font-size:16px;color:var(--ink);background:#111625;border:2px solid #2a3150;border-radius:8px;padding:11px 12px;width:100%;box-sizing:border-box}
+#ask :focus{border-color:#4c86ff}.send .btn{color:var(--ink)}
+</style>
+<header class="wrap"><nav aria-label="Main"><a href="#top"><b dir="ltr">istiak.zarif</b></a><div><a href="#about">About</a><a href="#design">Design</a><a href="#videos">Videos</a><a href="#motion">মোশন</a><a href="#product">Product</a><a href="#photos">Photos</a><a href="#gear">গিয়ার</a><a href="#orgs">প্রতিষ্ঠান</a><a href="#contact">Contact</a></div><div class="tools"><select id="lang" aria-label="Language / ভাষা / اللغة"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option></select><button type="button" id="curBtn" aria-label="মাউস কার্সার বদলান" aria-expanded="false" aria-controls="curMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l6 17 2.500-7.500L21 10z"/></svg></button><time id="clock"></time>
+<div id="curMenu" hidden><b>মাউস কার্সার</b><div class="opts">
+<button type="button" data-c="classic"><span class="pv classic"></span>Mac classic</button>
+<button type="button" data-c="star"><span class="pv star"></span>Star of light</button>
+<button type="button" data-c="ring"><span class="pv ring"></span>Magnetic ring</button></div>
+<small>একটা বেছে নিয়ে মাউস নাড়ান। আপনার পছন্দ মনে রাখা হবে।</small></div></div></nav></header>
+<style>
+.hero .intro{max-width:760px}.hero h1{font-size:clamp(48px,8vw,104px)}
+</style>
+<style>
+.introbg{position:relative;min-height:440px}
+.introbg::before{content:"";position:absolute;z-index:-1;top:-140px;bottom:-12px;right:calc(50% - 50vw);aspect-ratio:2048/1153;
+background:linear-gradient(180deg,rgba(8,10,16,.8) 0,rgba(8,10,16,0) 26%,rgba(8,10,16,0) 76%,var(--bg) 100%),url(img/herobg.jpg) center/cover;
+-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 22%,#000 52%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 22%,#000 52%)}
+.introbg .intro{text-shadow:0 2px 10px rgba(0,0,0,.7)}.introbg h1{text-shadow:-3px 0 var(--blue),3px 3px var(--red)}
+.introbg .tag,.introbg .roles{color:var(--ink)}
+@media(max-width:900px){.introbg{min-height:0;padding-top:58vw}
+.introbg::before{top:-40px;bottom:auto;left:calc(50% - 50vw);right:auto;width:100vw;height:calc(78vw + 40px);aspect-ratio:auto;
+background:linear-gradient(180deg,var(--bg) 0,rgba(8,10,16,0) 18%,rgba(8,10,16,0) 62%,var(--bg) 100%),url(img/herobg.jpg) 52% center/cover;-webkit-mask-image:none;mask-image:none}}
+</style>
+<main><section class="hero" id="top"><svg class="web tl" viewBox="0 0 400 400" aria-hidden="true"><line x1="0" y1="0" x2="400" y2="0"/><line x1="0" y1="0" x2="386" y2="104"/><line x1="0" y1="0" x2="346" y2="200"/><line x1="0" y1="0" x2="283" y2="283"/><line x1="0" y1="0" x2="200" y2="346"/><line x1="0" y1="0" x2="104" y2="386"/><line x1="0" y1="0" x2="0" y2="400"/><path d="M60,0 Q51,7 58,16 Q48,20 52,30 Q41,31 42,42 Q31,41 30,52 Q20,48 16,58 Q7,51 0,60"/><path d="M115,0 Q98,13 111,30 Q91,38 100,57 Q78,60 81,81 Q60,78 58,100 Q38,91 30,111 Q13,98 0,115"/><path d="M180,0 Q153,20 174,47 Q143,59 156,90 Q123,94 127,127 Q94,123 90,156 Q59,143 47,174 Q20,153 0,180"/><path d="M255,0 Q217,29 246,66 Q203,84 221,127 Q174,134 180,180 Q134,174 128,221 Q84,203 66,246 Q29,217 0,255"/><path d="M340,0 Q290,38 328,88 Q270,112 294,170 Q232,178 240,240 Q178,232 170,294 Q112,270 88,328 Q38,290 0,340"/></svg><svg class="web tr" viewBox="0 0 400 400" aria-hidden="true"><line x1="0" y1="0" x2="400" y2="0"/><line x1="0" y1="0" x2="386" y2="104"/><line x1="0" y1="0" x2="346" y2="200"/><line x1="0" y1="0" x2="283" y2="283"/><line x1="0" y1="0" x2="200" y2="346"/><line x1="0" y1="0" x2="104" y2="386"/><line x1="0" y1="0" x2="0" y2="400"/><path d="M60,0 Q51,7 58,16 Q48,20 52,30 Q41,31 42,42 Q31,41 30,52 Q20,48 16,58 Q7,51 0,60"/><path d="M115,0 Q98,13 111,30 Q91,38 100,57 Q78,60 81,81 Q60,78 58,100 Q38,91 30,111 Q13,98 0,115"/><path d="M180,0 Q153,20 174,47 Q143,59 156,90 Q123,94 127,127 Q94,123 90,156 Q59,143 47,174 Q20,153 0,180"/><path d="M255,0 Q217,29 246,66 Q203,84 221,127 Q174,134 180,180 Q134,174 128,221 Q84,203 66,246 Q29,217 0,255"/><path d="M340,0 Q290,38 328,88 Q270,112 294,170 Q232,178 240,240 Q178,232 170,294 Q112,270 88,328 Q38,290 0,340"/></svg><div class="wrap">
+<div class="introbg"><div class="intro"><h1>Istiak Al Islam Zarif</h1>
+<p class="roles">Filmmaker · Documentary Maker · Poster &amp; Thumbnail Designer · Photographer</p>
+<p class="tag">প্রতিটা ফ্রেমে একটা গল্প।</p>
+<a class="btn" href="#design">আমার কাজ দেখুন</a><a class="btn alt" href="#contact">যোগাযোগ করুন</a> <button type="button" class="btn alt moreme" style="font:inherit;font-weight:700;color:var(--ink);cursor:pointer">আমার সম্পর্কে ও সিভি</button>
+</div></div>
+<div class="reveal" id="reveal"><img src="img/p18.jpg" alt="City skyline silhouette at sunset"><img class="under" src="img/hero.jpg" alt="Istiak Al Islam Zarif filming with a camera on a tripod"><span>মাউস বা আঙুল নাড়ান — ফ্রেমের পেছনে দেখুন</span></div>
+</div></section>
+<style>
+section.block{padding-block:64px;border-top:1px solid var(--line)}
+h2{font-size:clamp(36px,6vw,72px);margin-bottom:8px}h2::after{content:"";display:block;width:90px;height:6px;margin-top:12px;background:linear-gradient(90deg,var(--red) 50%,var(--blue) 50%)}
+.sub{color:var(--mute);margin:14px 0 30px;max-width:60ch}
+.skills{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.skills li{border:1px solid var(--line);border-left:4px solid var(--red);padding:8px 16px}
+</style>
+<section class="block wrap" id="about"><h2>About</h2><p class="sub">I write, shoot, edit and direct films and documentaries, design thumbnails and posters in Bangla and English, and photograph landscapes, birds and street scenes.</p>
+<ul class="skills"><li>Direction</li><li>Script Writing</li><li>Cinematography</li><li>Video Editing</li><li>Motion Graphics</li><li>Poster &amp; Thumbnail Design</li><li>Photography</li></ul></section>
+<style>
+.ph{display:block;padding:0;border:0;background:#111625;cursor:zoom-in;overflow:hidden;min-width:0}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}.ph:hover img{transform:scale(1.04)}
+.grid{display:grid;gap:28px 20px;margin-bottom:44px}.grid.t{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.grid.p{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+figure{margin:0}figure .ph{width:100%}.wide .ph{aspect-ratio:16/9}.tall .ph img{height:auto}
+figcaption b{display:block;font-family:'Hind Siliguri';font-size:20px;margin-top:8px}figcaption span{color:var(--mute);font-size:14px}
+h3{margin:0 0 16px}
+</style>
+<section class="block wrap" id="design"><h2>Design &amp; Films</h2><p class="sub">Thumbnails, posters and social designs.</p><h3>Thumbnails</h3><div class="grid t"><figure class="work wide"><button class="ph" data-full="img/design-a7c0cb45.jpg" aria-label="Open design: এনামুলের জীবন যাত্রা"><img src="img/design-a7c0cb45.jpg" alt="এনামুলের জীবন যাত্রা Presented by As-Sunnah Foundation" loading="lazy"></button><figcaption><b>এনামুলের জীবন যাত্রা</b><span>Presented by As-Sunnah Foundation</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/design-b0825d50.jpg" aria-label="Open design: যাত্রা"><img src="img/design-b0825d50.jpg" alt="যাত্রা Documentary thumbnail" loading="lazy"></button><figcaption><b>যাত্রা</b><span>Documentary thumbnail</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/design-c1f3a59c.jpg" aria-label="Open design: রাতের শেষ আমল"><img src="img/design-c1f3a59c.jpg" alt="রাতের শেষ আমল Book promotion banner" loading="lazy"></button><figcaption><b>রাতের শেষ আমল</b><span>Book promotion banner</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/design-0f993ff6.jpg" aria-label="Open design: স্বপ্ন থেকে বাস্তবতা। আমার পথচলার গল্প"><img src="img/design-0f993ff6.jpg" alt="স্বপ্ন থেকে বাস্তবতা। আমার পথচলার গল্প Video thumbnail" loading="lazy"></button><figcaption><b>স্বপ্ন থেকে বাস্তবতা। আমার পথচলার গল্প</b><span>Video thumbnail</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/design-baba.jpg" aria-label="Open design: বাবা"><img src="img/design-baba.jpg" alt="বাবা Film · story, direction, editing" loading="lazy"></button><figcaption><b>বাবা</b><span>Film · story, direction, editing</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/design-dd33106f.jpg" aria-label="Open design: প্রকাশকের চোখে ইসলামী বইমেলা ২০২৬"><img src="img/design-dd33106f.jpg" alt="প্রকাশকের চোখে ইসলামী বইমেলা ২০২৬ Video thumbnail" loading="lazy"></button><figcaption><b>প্রকাশকের চোখে ইসলামী বইমেলা ২০২৬</b><span>Video thumbnail</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/d6.jpg" aria-label="Open design: আদর্শ মুসলমান হতে ৭টি কাজ"><img src="img/d6.jpg" alt="আদর্শ মুসলমান হতে ৭টি কাজ Video thumbnail" loading="lazy"></button><figcaption><b>আদর্শ মুসলমান হতে ৭টি কাজ</b><span>Video thumbnail</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/d1.jpg" aria-label="Open design: দাদা-নাতির চোখ ভেজানো গল্প"><img src="img/d1.jpg" alt="দাদা-নাতির চোখ ভেজানো গল্প Video thumbnail" loading="lazy"></button><figcaption><b>দাদা-নাতির চোখ ভেজানো গল্প</b><span>Video thumbnail</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/d2.jpg" aria-label="Open design: বাবা-মা হলেই সব মাফ?"><img src="img/d2.jpg" alt="বাবা-মা হলেই সব মাফ? Video thumbnail" loading="lazy"></button><figcaption><b>বাবা-মা হলেই সব মাফ?</b><span>Video thumbnail</span></figcaption></figure><figure class="work wide"><button class="ph" data-full="img/d3.jpg" aria-label="Open design: ৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির"><img src="img/d3.jpg" alt="৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির Video thumbnail" loading="lazy"></button><figcaption><b>৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির</b><span>Video thumbnail</span></figcaption></figure></div><h3>Posters &amp; Social Designs</h3><div class="grid p"><figure class="work tall"><button class="ph" data-full="img/design-67462689.jpg" aria-label="Open design: এনামুলের জীবন যাত্রা"><img src="img/design-67462689.jpg" alt="এনামুলের জীবন যাত্রা Documentary poster" loading="lazy"></button><figcaption><b>এনামুলের জীবন যাত্রা</b><span>Documentary poster</span></figcaption></figure><figure class="work tall"><button class="ph" data-full="img/design-5a867201.jpg" aria-label="Open design: যাত্রা"><img src="img/design-5a867201.jpg" alt="যাত্রা Documentary poster" loading="lazy"></button><figcaption><b>যাত্রা</b><span>Documentary poster</span></figcaption></figure><figure class="work tall"><button class="ph" data-full="img/design-a397a60f.jpg" aria-label="Open design: রাতের শেষ আমল"><img src="img/design-a397a60f.jpg" alt="রাতের শেষ আমল Book promotion poster" loading="lazy"></button><figcaption><b>রাতের শেষ আমল</b><span>Book promotion poster</span></figcaption></figure><figure class="work tall"><button class="ph" data-full="img/d4.jpg" aria-label="Open design: ৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির"><img src="img/d4.jpg" alt="৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির Social post" loading="lazy"></button><figcaption><b>৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির</b><span>Social post</span></figcaption></figure><figure class="work tall"><button class="ph" data-full="img/d5.jpg" aria-label="Open design: কী হচ্ছে এখানে?"><img src="img/d5.jpg" alt="কী হচ্ছে এখানে? Reels thumbnail" loading="lazy"></button><figcaption><b>কী হচ্ছে এখানে?</b><span>Reels thumbnail</span></figcaption></figure></div></section>
+<style>.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}.vids a{display:block;text-decoration:none;border:1px solid var(--line);padding:24px;background:#111625}.vids a:hover{border-color:var(--red)}.vids i{display:block;font-style:normal;color:var(--red);font-size:28px}.vids b{display:block;font-family:'Hind Siliguri';font-size:22px}.vids span{color:var(--mute);font-size:14px}</style>
+<section class="block wrap" id="videos"><h2>Videos</h2><p class="sub">ইউটিউব ও ফেসবুকে প্রকাশিত কাজ।</p><style>.vids .th{display:grid;place-items:center;aspect-ratio:16/9;margin:-24px -24px 16px;background:radial-gradient(circle at 30% 30%,#2457e6 0,transparent 60%),radial-gradient(circle at 75% 70%,#e3263a 0,transparent 60%),#0b0f1c}.vids .th i{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;padding-left:5px}.vids a[style] .th{aspect-ratio:21/9}.vids .th>*{grid-area:1/1}.vids .th{grid-template:100%/100%;overflow:hidden}.vids .th img{width:100%;height:100%;min-height:0;object-fit:cover}.vids .th i{place-self:center;z-index:1;box-shadow:0 2px 14px #000a}.vids a[style] .th{aspect-ratio:16/9}</style><div class="vids"><a href="https://youtu.be/-1e3rNc0SuE" style="grid-column:1/-1;border-color:var(--red)"><div class="th"><img src="img/design-a7c0cb45.jpg" alt="এনামুলের জীবন যাত্রা থাম্বনেইল" style="object-position:center"><i aria-hidden="true">▶</i></div><b>এনামুলের জীবন যাত্রা</b><span>Scripting · Cinematography · Video Editing · Poster · Thumbnail Design · YouTube-এ দেখুন</span></a><a href="https://www.facebook.com/share/v/1Cq5edNtAX/"><div class="th"><img src="img/design-66f73f6a.jpg" alt="Creative Director থাম্বনেইল" style="object-position:center"><i aria-hidden="true">▶</i></div><b>ক্রিয়েটিভ ডিরেক্টর</b><span>Script · Cinematography · Poster · Thumbnail</span></a><a href="https://www.facebook.com/share/v/1DEu6CV2ij/"><div class="th"><img src="img/v2.jpg" alt="কী করেছেন ভিডিওর থাম্বনেইল"><i aria-hidden="true">▶</i></div><b>কী করেছেন?</b><span>Script · Cinematography · Sound Design · Poster</span></a><a href="https://www.facebook.com/share/r/1ANrNRT9ti/"><div class="th"><img src="img/p39-s.jpg" alt="Man in a shaft of light among tea bushes" style="object-position:50% 72%"><i aria-hidden="true">▶</i></div><b>সেলফ ইন্ট্রোডাকশন</b><span>Scripting · Cinematography · Video Editing · Poster · Thumbnail Design · Reel</span></a><a href="https://www.facebook.com/share/v/1TAxwd5xPu/"><div class="th"><img src="img/v4.jpg" alt="Chopstick Challenge থাম্বনেইল"><i aria-hidden="true">▶</i></div><b>চপস্টিক চ্যালেঞ্জ</b><span>Editing · Poster · Thumbnail · Graphics · Lighting</span></a></div><h3>প্রমোশনাল রিল</h3><p class="sub">প্রমোশনাল কাজ। শুট ও এডিট দুটোই ফোনে।</p><ul class="reels"><li><a href="https://www.instagram.com/reel/DNcXtj2SEkU/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><b>রিল ১</b><span>ফোনে শুট ও এডিট</span><em>Instagram-এ দেখুন ↗</em></a></li><li><a href="https://www.instagram.com/reel/DNe-1FJyYKv/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><b>রিল ২</b><span>ফোনে শুট ও এডিট</span><em>Instagram-এ দেখুন ↗</em></a></li><li><a href="https://www.instagram.com/reel/DOJLm4Hkjxd/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><b>রিল ৩</b><span>ফোনে শুট ও এডিট</span><em>Instagram-এ দেখুন ↗</em></a></li><li><a href="https://www.instagram.com/reel/DS6ZKA8koYy/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><b>রিল ৪</b><span>ফোনে শুট ও এডিট</span><em>Instagram-এ দেখুন ↗</em></a></li><li><a href="https://www.instagram.com/reel/DTMmbqwEsxT/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i><b>রিল ৫</b><span>ফোনে শুট ও এডিট</span><em>Instagram-এ দেখুন ↗</em></a></li></ul></section>
+<style>.just{display:flex;flex-wrap:wrap;gap:12px}.just i{flex:100 1 0}</style>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.tabs button,.ctl button{font:inherit;color:var(--ink);background:transparent;border:2px solid var(--blue);padding:8px 18px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red,#e3263a);border-color:var(--red,#e3263a)}.tabs small{opacity:.7;margin-left:4px}
+.panel{display:none}.panel.on{display:block}
+#photos .just.strip{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:12px;padding-bottom:12px;scrollbar-width:thin}
+#photos .strip .ph{flex:0 0 auto!important;width:min(calc(440px * var(--a)),86%);height:auto;scroll-snap-align:center}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.ctl .all{margin-left:auto}
+</style>
+
+<section class="block wrap" id="motion"><h2>মোশন</h2><p class="sub">টেক্সট মোশনসহ আমার বিভিন্ন ধরনের মোশন কাজ।</p><div class="mgrid"><figure class="mwork"><video src="img/motion-autopay.mp4" poster="img/motion-autopay.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="অটো পে — এল-বার মোশন"></video><figcaption><b>অটো পে — এল-বার মোশন</b><span>আস-সুন্নাহ ফাউন্ডেশন · মোশন গ্রাফিক্স</span></figcaption></figure><figure class="mwork sq"><video src="img/motion-robi.mp4" poster="img/motion-robi.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="সুপার রবিবার — প্রোমো মোশন"></video><figcaption><b>সুপার রবিবার — প্রোমো মোশন</b><span>রবি · মোশন গ্রাফিক্স · সাউন্ডের জন্য আনমিউট করুন</span></figcaption></figure></div><h3>টেক্সট মোশন</h3><div class="ytgrid"><figure class="mwork yt"><a href="https://youtube.com/shorts/02W1jqHp-Ow" data-yt="02W1jqHp-Ow" target="_blank" rel="noopener" aria-label="আপনার নামাজ নিয়ে কোনো অভিযোগ আছে?"><img src="https://i.ytimg.com/vi/02W1jqHp-Ow/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i aria-hidden="true">▶</i></a><figcaption><b>আপনার নামাজ নিয়ে কোনো অভিযোগ আছে?</b><span>YouTube-এ দেখুন ↗</span></figcaption></figure><figure class="mwork yt"><a href="https://youtu.be/Sx7Mynwxsq0" data-yt="Sx7Mynwxsq0" target="_blank" rel="noopener" aria-label="শাইখ আহমদুল্লাহ"><img src="https://i.ytimg.com/vi/Sx7Mynwxsq0/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i aria-hidden="true">▶</i></a><figcaption><b>শাইখ আহমদুল্লাহ</b><span>YouTube-এ দেখুন ↗</span></figcaption></figure><figure class="mwork yt"><a href="https://youtu.be/Z7l8MyV2img" data-yt="Z7l8MyV2img" target="_blank" rel="noopener" aria-label="টেক্সট অ্যানিমেশন"><img src="https://i.ytimg.com/vi/Z7l8MyV2img/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i aria-hidden="true">▶</i></a><figcaption><b>টেক্সট অ্যানিমেশন</b><span>YouTube-এ দেখুন ↗</span></figcaption></figure></div><ul class="cards motion"><li><b>লোগো অ্যানিমেশন</b><span>কাজ শীঘ্রই যুক্ত হবে</span></li></ul></section><section class="block wrap" id="photos"><h2>Photography</h2><p class="sub">পাশে টেনে বা তীর চেপে দেখুন। বড় করে দেখতে ছবিতে ক্লিক করুন।</p><div class="tabs" role="tablist"><button type="button" role="tab" data-t="heritage" aria-selected="false">Heritage <small>7</small></button><button type="button" role="tab" data-t="life" aria-selected="false">জীবনযাত্রা <small>10</small></button><button type="button" role="tab" data-t="docu" aria-selected="false">Documentary <small>1</small></button><button type="button" role="tab" data-t="nature" aria-selected="false">Nature <small>23</small></button><button type="button" role="tab" data-t="wild" aria-selected="false">পাখি ও প্রাণী <small>7</small></button><button type="button" role="tab" data-t="product" aria-selected="false">Product <small>15</small></button></div>
+<div class="panel" id="heritage"><div class="just"><button class="ph" style="flex:0.8101 1 340px;aspect-ratio:0.8101" data-full="img/p03.jpg" aria-label="Open photo: Weathered brick facades crossed by wires"><img src="img/p03-s.jpg" alt="Weathered brick facades crossed by wires" loading="lazy"></button>
+<button class="ph" style="flex:0.8717 1 366px;aspect-ratio:0.8717" data-full="img/p04.jpg" aria-label="Open photo: Old brick building with a curved roof"><img src="img/p04-s.jpg" alt="Old brick building with a curved roof" loading="lazy"></button>
+<button class="ph" style="flex:0.8758 1 367px;aspect-ratio:0.8758" data-full="img/p06.jpg" aria-label="Open photo: Blue door and window in a peeling wall"><img src="img/p06-s.jpg" alt="Blue door and window in a peeling wall" loading="lazy"></button>
+<button class="ph" style="flex:0.806 1 338px;aspect-ratio:0.806" data-full="img/p07.jpg" aria-label="Open photo: Ruined brick house with arched doorways"><img src="img/p07-s.jpg" alt="Ruined brick house with arched doorways" loading="lazy"></button>
+<button class="ph" style="flex:0.8813 1 370px;aspect-ratio:0.8813" data-full="img/p10.jpg" aria-label="Open photo: Brick courtyard with rows of arches"><img src="img/p10-s.jpg" alt="Brick courtyard with rows of arches" loading="lazy"></button>
+<button class="ph" style="flex:1.9164 1 574px;aspect-ratio:1.9164" data-full="img/p47.jpg" aria-label="Open photo: Historic museum facade in rust and white"><img src="img/p47-s.jpg" alt="Historic museum facade in rust and white" loading="lazy"></button>
+<button class="ph" style="flex:1.1333 1 362px;aspect-ratio:1.1333" data-full="img/p48.jpg" aria-label="Open photo: Ornate entrance of Baro Sardar Bari"><img src="img/p48-s.jpg" alt="Ornate entrance of Baro Sardar Bari" loading="lazy"></button><i></i></div></div>
+<div class="panel" id="life"><div class="just"><button class="ph" style="flex:1.7768 1 533px;aspect-ratio:1.7768" data-full="img/p19.jpg" aria-label="Open photo: Farmer carrying ploughs beside paddy fields"><img src="img/p19-s.jpg" alt="Farmer carrying ploughs beside paddy fields" loading="lazy"></button>
+<button class="ph" style="flex:1.0 1 320px;aspect-ratio:1.0" data-full="img/p24.jpg" aria-label="Open photo: Boy sitting beside tiled pillars"><img src="img/p24-s.jpg" alt="Boy sitting beside tiled pillars" loading="lazy"></button>
+<button class="ph" style="flex:0.7483 1 314px;aspect-ratio:0.7483" data-full="img/p17.jpg" aria-label="Open photo: Small village shop under tall trees"><img src="img/p17-s.jpg" alt="Small village shop under tall trees" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p46.jpg" aria-label="Open photo: Boat builders at work on the shore"><img src="img/p46-s.jpg" alt="Boat builders at work on the shore" loading="lazy"></button>
+<button class="ph" style="flex:0.75 1 315px;aspect-ratio:0.75" data-full="img/p13.jpg" aria-label="Open photo: Guitarist on a lit stage"><img src="img/p13-s.jpg" alt="Guitarist on a lit stage" loading="lazy"></button>
+<button class="ph" style="flex:0.75 1 315px;aspect-ratio:0.75" data-full="img/p01.jpg" aria-label="Open photo: Old buildings under a golden dusk sky"><img src="img/p01-s.jpg" alt="Old buildings under a golden dusk sky" loading="lazy"></button>
+<button class="ph" style="flex:1.7765 1 532px;aspect-ratio:1.7765" data-full="img/p18.jpg" aria-label="Open photo: City skyline silhouette at sunset"><img src="img/p18-s.jpg" alt="City skyline silhouette at sunset" loading="lazy"></button>
+<button class="ph" style="flex:1.0207 1 326px;aspect-ratio:1.0207" data-full="img/p21.jpg" aria-label="Open photo: Curved stairway with a warm lamp"><img src="img/p21-s.jpg" alt="Curved stairway with a warm lamp" loading="lazy"></button>
+<button class="ph" style="flex:1.0414 1 333px;aspect-ratio:1.0414" data-full="img/p22.jpg" aria-label="Open photo: Block walls and brick screen in shade"><img src="img/p22-s.jpg" alt="Block walls and brick screen in shade" loading="lazy"></button>
+<button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p15.jpg" aria-label="Open photo: Lantern and a steaming cup"><img src="img/p15-s.jpg" alt="Lantern and a steaming cup" loading="lazy"></button><i></i></div></div>
+<div class="panel" id="docu"><div class="just"><button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p25.jpg" aria-label="Open photo: Woman in red behind a cloud of smoke"><img src="img/p25-s.jpg" alt="Woman in red behind a cloud of smoke" loading="lazy"></button><i></i></div></div>
+<div class="panel" id="nature"><div class="just"><button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p27.jpg" aria-label="Open photo: Person with an umbrella in a tea garden"><img src="img/p27-s.jpg" alt="Person with an umbrella in a tea garden" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p39.jpg" aria-label="Open photo: Man in a shaft of light among tea bushes"><img src="img/p39-s.jpg" alt="Man in a shaft of light among tea bushes" loading="lazy"></button>
+<button class="ph" style="flex:0.8194 1 344px;aspect-ratio:0.8194" data-full="img/p31.jpg" aria-label="Open photo: Tea garden under heavy clouds"><img src="img/p31-s.jpg" alt="Tea garden under heavy clouds" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p34.jpg" aria-label="Open photo: Lone tree and sun rays at sunrise"><img src="img/p34-s.jpg" alt="Lone tree and sun rays at sunrise" loading="lazy"></button>
+<button class="ph" style="flex:0.8519 1 357px;aspect-ratio:0.8519" data-full="img/p36.jpg" aria-label="Open photo: Water lilies below misty tea hills"><img src="img/p36-s.jpg" alt="Water lilies below misty tea hills" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p37.jpg" aria-label="Open photo: Young tree on terraced tea hills"><img src="img/p37-s.jpg" alt="Young tree on terraced tea hills" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p38.jpg" aria-label="Open photo: Tents in morning light"><img src="img/p38-s.jpg" alt="Tents in morning light" loading="lazy"></button>
+<button class="ph" style="flex:0.7652 1 321px;aspect-ratio:0.7652" data-full="img/p40.jpg" aria-label="Open photo: Straight road through a tree tunnel"><img src="img/p40-s.jpg" alt="Straight road through a tree tunnel" loading="lazy"></button>
+<button class="ph" style="flex:1.0297 1 329px;aspect-ratio:1.0297" data-full="img/p09.jpg" aria-label="Open photo: Red ixora blooms among dark leaves"><img src="img/p09-s.jpg" alt="Red ixora blooms among dark leaves" loading="lazy"></button>
+<button class="ph" style="flex:0.5628 1 236px;aspect-ratio:0.5628" data-full="img/p16.jpg" aria-label="Open photo: Fiery sunset over a palm silhouette"><img src="img/p16-s.jpg" alt="Fiery sunset over a palm silhouette" loading="lazy"></button>
+<button class="ph" style="flex:1.3036 1 391px;aspect-ratio:1.3036" data-full="img/p02.jpg" aria-label="Open photo: Beach stones and an orange afterglow"><img src="img/p02-s.jpg" alt="Beach stones and an orange afterglow" loading="lazy"></button>
+<button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p29.jpg" aria-label="Open photo: Tea hills under a grey sky"><img src="img/p29-s.jpg" alt="Tea hills under a grey sky" loading="lazy"></button>
+<button class="ph" style="flex:1.3156 1 394px;aspect-ratio:1.3156" data-full="img/p35.jpg" aria-label="Open photo: Tea garden path at dusk"><img src="img/p35-s.jpg" alt="Tea garden path at dusk" loading="lazy"></button>
+<button class="ph" style="flex:1.3459 1 403px;aspect-ratio:1.3459" data-full="img/p44.jpg" aria-label="Open photo: Arched footbridge and its reflection"><img src="img/p44-s.jpg" alt="Arched footbridge and its reflection" loading="lazy"></button>
+<button class="ph" style="flex:0.7791 1 327px;aspect-ratio:0.7791" data-full="img/p33.jpg" aria-label="Open photo: Fresh tea leaves in soft light"><img src="img/p33-s.jpg" alt="Fresh tea leaves in soft light" loading="lazy"></button>
+<button class="ph" style="flex:1.0 1 320px;aspect-ratio:1.0" data-full="img/p05.jpg" aria-label="Open photo: Three views of misty green hills"><img src="img/p05-s.jpg" alt="Three views of misty green hills" loading="lazy"></button>
+<button class="ph" style="flex:0.6553 1 275px;aspect-ratio:0.6553" data-full="img/p23.jpg" aria-label="Open photo: Fishing boats on the beach at sunset"><img src="img/p23-s.jpg" alt="Fishing boats on the beach at sunset" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p41.jpg" aria-label="Open photo: Crescent fishing boat with the flag of Bangladesh"><img src="img/p41-s.jpg" alt="Crescent fishing boat with the flag of Bangladesh" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p43.jpg" aria-label="Open photo: Two boats under a deep blue sky"><img src="img/p43-s.jpg" alt="Two boats under a deep blue sky" loading="lazy"></button>
+<button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p45.jpg" aria-label="Open photo: Row of painted boats under storm clouds"><img src="img/p45-s.jpg" alt="Row of painted boats under storm clouds" loading="lazy"></button>
+<button class="ph" style="flex:1.7765 1 532px;aspect-ratio:1.7765" data-full="img/p20.jpg" aria-label="Open photo: Wooden boat among water plants"><img src="img/p20-s.jpg" alt="Wooden boat among water plants" loading="lazy"></button>
+<button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p28.jpg" aria-label="Open photo: Old boat among water hyacinth"><img src="img/p28-s.jpg" alt="Old boat among water hyacinth" loading="lazy"></button>
+<button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p30.jpg" aria-label="Open photo: Lone boat on a wetland at sunrise"><img src="img/p30-s.jpg" alt="Lone boat on a wetland at sunrise" loading="lazy"></button><i></i></div></div>
+<div class="panel" id="wild"><div class="just"><button class="ph" style="flex:0.6667 1 280px;aspect-ratio:0.6667" data-full="img/p42.jpg" aria-label="Open photo: Horse led along the beach"><img src="img/p42-s.jpg" alt="Horse led along the beach" loading="lazy"></button>
+<button class="ph" style="flex:0.8158 1 342px;aspect-ratio:0.8158" data-full="img/p11.jpg" aria-label="Open photo: Crested flycatcher on a thin branch"><img src="img/p11-s.jpg" alt="Crested flycatcher on a thin branch" loading="lazy"></button>
+<button class="ph" style="flex:1.0102 1 323px;aspect-ratio:1.0102" data-full="img/p12.jpg" aria-label="Open photo: Owl staring from a branch"><img src="img/p12-s.jpg" alt="Owl staring from a branch" loading="lazy"></button>
+<button class="ph" style="flex:0.8545 1 358px;aspect-ratio:0.8545" data-full="img/p14.jpg" aria-label="Open photo: Fishing cat resting behind a mesh"><img src="img/p14-s.jpg" alt="Fishing cat resting behind a mesh" loading="lazy"></button>
+<button class="ph" style="flex:1.5177 1 455px;aspect-ratio:1.5177" data-full="img/p08.jpg" aria-label="Open photo: Magpie robin lifting off a stump"><img src="img/p08-s.jpg" alt="Magpie robin lifting off a stump" loading="lazy"></button>
+<button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p26.jpg" aria-label="Open photo: Dog wading beside a bamboo jetty"><img src="img/p26-s.jpg" alt="Dog wading beside a bamboo jetty" loading="lazy"></button>
+<button class="ph" style="flex:1.5 1 450px;aspect-ratio:1.5" data-full="img/p32.jpg" aria-label="Open photo: Egret in flight over the water"><img src="img/p32-s.jpg" alt="Egret in flight over the water" loading="lazy"></button><i></i></div></div>
+<div class="panel" id="product"><p class="ai">প্রোডাক্ট ফটোগ্রাফি উইথ AI</p><div class="just"><button type="button" class="ph" data-full="img/pr01.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Ping Ping C Blinks"><img src="img/pr01-s.jpg" alt="Ping Ping C Blinks" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr02.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Ping Ping C Blinks"><img src="img/pr02-s.jpg" alt="Ping Ping C Blinks" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr03.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Cathy Doll Cleansing Foam"><img src="img/pr03-s.jpg" alt="Cathy Doll Cleansing Foam" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr04.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Banna Ginseng Mask"><img src="img/pr04-s.jpg" alt="Banna Ginseng Mask" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr05.jpg" style="flex:0.75 1 315px;aspect-ratio:0.75" aria-label="Open photo: Banna Ginseng Mask"><img src="img/pr05-s.jpg" alt="Banna Ginseng Mask" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr06.jpg" style="flex:0.75 1 315px;aspect-ratio:0.75" aria-label="Open photo: Snail White Sunscreen"><img src="img/pr06-s.jpg" alt="Snail White Sunscreen" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr07.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Red Ginseng Cream"><img src="img/pr07-s.jpg" alt="Red Ginseng Cream" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr08.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Red Ginseng Cream"><img src="img/pr08-s.jpg" alt="Red Ginseng Cream" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr09.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Sivanna Eyeliner"><img src="img/pr09-s.jpg" alt="Sivanna Eyeliner" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr10.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: HIH Eye Cream"><img src="img/pr10-s.jpg" alt="HIH Eye Cream" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr11.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: HIH Eye Cream"><img src="img/pr11-s.jpg" alt="HIH Eye Cream" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr12.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Jennie Moon Soap"><img src="img/pr12-s.jpg" alt="Jennie Moon Soap" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr13.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Jennie Moon Soap"><img src="img/pr13-s.jpg" alt="Jennie Moon Soap" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr14.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Smooto Sunscreen"><img src="img/pr14-s.jpg" alt="Smooto Sunscreen" loading="lazy"></button>
+<button type="button" class="ph" data-full="img/pr15.jpg" style="flex:1.0 1 420px;aspect-ratio:1.0" aria-label="Open photo: Smooto Sunscreen"><img src="img/pr15-s.jpg" alt="Smooto Sunscreen" loading="lazy"></button><i></i></div></div>
+
+<style>.contact p{margin:0;padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.contact small{display:block;color:var(--mute)}footer{color:var(--mute);padding-block:28px;font-size:14px}</style>
+<div class="ctl"><button type="button" data-go="-1" aria-label="আগের ছবি">←</button><button type="button" data-go="1" aria-label="পরের ছবি">→</button><button type="button" class="all" aria-pressed="false">সব একসাথে দেখুন</button></div></section>
+<style>.cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.cards li{border:1px solid var(--line);border-top:3px solid var(--red);background:#111625;padding:20px 22px}#orgs .cards li{border-top-color:var(--blue)}
+.cards b{display:block;font-size:20px;line-height:1.35}.cards span{color:var(--mute);font-size:14px}</style>
+<style>.cards li.logo{text-align:center;padding:16px}.logo i{display:grid;place-items:center;height:170px;background:#fff;margin-bottom:14px;padding:12px;font-style:normal}
+.logo i img{max-width:100%;max-height:146px;object-fit:contain}.logo i.g{background:#213d38}.logo i.q img{border-radius:50%}
+.logo b{font-size:17px}.logo span{display:block}
+@media(max-width:600px){.cards.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards li.logo{padding:10px}.logo i{height:120px}.logo i img{max-height:96px}}</style>
+<section class="block wrap" id="orgs"><h2>যাদের সাথে কাজ করছি ও করেছি</h2><p class="sub">যেসব প্রতিষ্ঠান ও সংগঠনের সাথে আমার পথচলা।</p><div class="brands"><div class="mq " dir="ltr"><ul><li><img class="" src="img/org-assunnah.png" alt="As-Sunnah Foundation"></li><li><img class="soft" src="img/org-elegant.png" alt="Elegant Express Ltd."></li><li><img class="round" src="img/org-qmart.png" alt="Q Mart Global"></li><li><img class="" src="img/org-scouts.png" alt="Bangladesh Scouts"></li><li><img class="" src="img/org-assunnah.png" alt="As-Sunnah Foundation"></li><li><img class="soft" src="img/org-elegant.png" alt="Elegant Express Ltd."></li><li><img class="round" src="img/org-qmart.png" alt="Q Mart Global"></li><li><img class="" src="img/org-scouts.png" alt="Bangladesh Scouts"></li></ul><ul aria-hidden="true"><li><img class="" src="img/org-assunnah.png" alt="As-Sunnah Foundation"></li><li><img class="soft" src="img/org-elegant.png" alt="Elegant Express Ltd."></li><li><img class="round" src="img/org-qmart.png" alt="Q Mart Global"></li><li><img class="" src="img/org-scouts.png" alt="Bangladesh Scouts"></li><li><img class="" src="img/org-assunnah.png" alt="As-Sunnah Foundation"></li><li><img class="soft" src="img/org-elegant.png" alt="Elegant Express Ltd."></li><li><img class="round" src="img/org-qmart.png" alt="Q Mart Global"></li><li><img class="" src="img/org-scouts.png" alt="Bangladesh Scouts"></li></ul></div><div class="mq rev" dir="ltr"><ul><li><img class="" src="img/org-assdi.png" alt="As-Sunnah Skill Development Institute"></li><li><img class="" src="img/org-vbd.png" alt="Volunteers for Bangladesh"></li><li><img class="soft" src="img/org-3dart.png" alt="3D Art Gallery"></li><li><img class="" src="img/org-dccbc.png" alt="DCC Business Club"></li><li><img class="" src="img/org-assdi.png" alt="As-Sunnah Skill Development Institute"></li><li><img class="" src="img/org-vbd.png" alt="Volunteers for Bangladesh"></li><li><img class="soft" src="img/org-3dart.png" alt="3D Art Gallery"></li><li><img class="" src="img/org-dccbc.png" alt="DCC Business Club"></li></ul><ul aria-hidden="true"><li><img class="" src="img/org-assdi.png" alt="As-Sunnah Skill Development Institute"></li><li><img class="" src="img/org-vbd.png" alt="Volunteers for Bangladesh"></li><li><img class="soft" src="img/org-3dart.png" alt="3D Art Gallery"></li><li><img class="" src="img/org-dccbc.png" alt="DCC Business Club"></li><li><img class="" src="img/org-assdi.png" alt="As-Sunnah Skill Development Institute"></li><li><img class="" src="img/org-vbd.png" alt="Volunteers for Bangladesh"></li><li><img class="soft" src="img/org-3dart.png" alt="3D Art Gallery"></li><li><img class="" src="img/org-dccbc.png" alt="DCC Business Club"></li></ul></div></div></section>
+<section class="block wrap contact" id="contact"><h2>Contact</h2><p class="sub">আপনার প্রজেক্টের কথা বলুন।</p>
+<style>
+.icons{display:flex;flex-wrap:wrap;gap:22px;margin-top:8px}.icons a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:92px;color:var(--ink);text-decoration:none;font-size:14px}
+.icons i{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;transition:transform .2s}.icons a:hover i,.icons a:focus-visible i{transform:translateY(-4px)}
+.icons svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icons i{background:#fff;overflow:hidden}.icons img{width:44px;height:44px;object-fit:contain}.icons .work img{width:100%;height:100%;border-radius:50%}
+</style>
+<div class="icons"><a class="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=istiak.zarif.bd@gmail.com" target="_blank" rel="noopener" aria-label="Gmail-এ মেইল করুন" title="Gmail-এ মেইল করুন"><i><img src="img/gmail.png" alt=""></i>Gmail</a><a class="chat" href="https://wa.me/8801738674776" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন" title="WhatsApp-এ মেসেজ দিন"><i><img src="img/whatsapp.png" alt=""></i>WhatsApp</a><a class="work" href="https://www.linkedin.com/in/istiak-al-islam-zarif-1432b5264/" target="_blank" rel="noopener" aria-label="LinkedIn প্রোফাইল দেখুন" title="LinkedIn প্রোফাইল দেখুন"><i><img src="img/linkedin.png" alt=""></i>LinkedIn</a></div>
+<div class="ask"><h3>কাজের অনুরোধ পাঠান</h3><p class="sub">ফর্মটা পূরণ করে WhatsApp বা Email বাটন চাপুন। লেখাটা তৈরি হয়ে যাবে, সেখানে Send চাপলেই পৌঁছে যাবে।</p>
+<form id="ask" onsubmit="return false">
+<label>আপনার নাম<input name="name" required autocomplete="name"></label>
+<label>আপনার ইমেইল<input name="email" type="email" required autocomplete="email"></label>
+<label>ফোন নম্বর<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>কী কাজ চান<select name="job" required><option value="">বেছে নিন</option><option value="ফিল্ম / ডকুমেন্টারি">ফিল্ম / ডকুমেন্টারি</option><option value="ভিডিও এডিটিং">ভিডিও এডিটিং</option><option value="পোস্টার ডিজাইন">পোস্টার ডিজাইন</option><option value="থাম্বনেইল ডিজাইন">থাম্বনেইল ডিজাইন</option><option value="ফটোগ্রাফি">ফটোগ্রাফি</option><option value="অন্য কিছু">অন্য কিছু</option></select></label>
+<label class="full">বিস্তারিত<textarea name="msg" rows="5" required placeholder="কাজটা কী, কবের মধ্যে লাগবে"></textarea></label>
+<div class="full send"><a class="btn" id="sendWa" href="https://wa.me/8801738674776" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a><a class="btn alt" id="sendMail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=istiak.zarif.bd@gmail.com" target="_blank" rel="noopener">Email-এ পাঠান</a></div>
+</form></div></section>
+<style>.gbar{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px;color:var(--mute);font-size:14px}
+.gslide{overflow-x:auto;scrollbar-width:none;cursor:grab}.gslide::-webkit-scrollbar{display:none}
+.gtrack{display:flex;width:max-content;list-style:none;margin:0;padding:0}.gtrack li{width:230px;margin-right:14px;border:1px solid var(--line);background:#111625;transition:translate .25s}
+.gtrack li:hover{translate:0 -6px}.gtrack .art{height:150px;display:grid;place-items:center;text-align:center;padding:14px;border-bottom:3px solid var(--red,#e3263a);background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%20stroke%3D%22%232457e6%22%20stroke-opacity%3D%22.28%22%20stroke-width%3D%22.7%22%3E%3Cpath%20d%3D%22M0%200H100M0%200L97%2026M0%200L87%2050M0%200L71%2071M0%200L50%2087M0%200L26%2097M0%200V100M30%200Q25%204%2029%208Q23%209%2026%2015Q19%2015%2021%2021Q15%2019%2015%2026Q9%2023%208%2029Q4%2025%200%2030M60%200Q50%208%2058%2016Q45%2018%2052%2030Q38%2030%2042%2042Q30%2038%2030%2052Q18%2045%2016%2058Q8%2050%200%2060M90%200Q76%2012%2087%2023Q68%2028%2078%2045Q58%2046%2064%2064Q46%2058%2045%2078Q28%2068%2023%2087Q12%2076%200%2090%22/%3E%3C/svg%3E') top left/130px 130px no-repeat,#fff}.gtrack em{font-style:normal;font:400 27px/1.2 Anton,sans-serif;letter-spacing:.5px;color:#0b0f1c}
+.gtrack .art img{max-width:100%;max-height:122px;object-fit:contain}.gslide{user-select:none;touch-action:pan-x pan-y}.gslide.drag{cursor:grabbing}
+.gtrack .cap{padding:12px 16px 16px}.gtrack span{display:block;color:var(--mute);font-size:13px}.gtrack b{display:block;font-size:17px;text-align:start}</style>
+<section class="block wrap" id="gear"><figure class="flatlay"><img src="img/kit-flatlay.jpg" width="1200" height="628" loading="lazy" alt="Flat lay of cameras, lenses, gimbal, microphone and lights"></figure><div class="gwrap" dir="ltr"><div class="ghead"><p class="kick">TOOLS &amp; PRACTICE</p><h2>Behind the<br><i>frame.</i></h2><p class="sub">Camera, lighting, audio and production equipment I've worked with.</p></div><div class="gside"><div class="gbar"><span>EQUIPMENT I'VE WORKED WITH</span><span>SWIPE TO EXPLORE →</span></div>
+<div class="gslide" dir="ltr" tabindex="0"><ul class="gtrack"><li><div class="art photo"><img src="img/kit2-fx3.png" alt="Sony FX3"></div><div class="cap"><span>Camera Body</span><b dir="ltr">Sony FX3</b><small dir="ltr">Full Frame Cinema Line</small></div></li><li><div class="art photo"><img src="img/kit2-fx30.png" alt="Sony FX30"></div><div class="cap"><span>Camera Body</span><b dir="ltr">Sony FX30</b><small dir="ltr">APS-C Cinema Line</small></div></li><li><div class="art photo"><img src="img/kit2-a7c2.png" alt="Sony A7C II"></div><div class="cap"><span>Camera Body</span><b dir="ltr">Sony A7C II</b><small dir="ltr">Full Frame Mirrorless</small></div></li><li><div class="art photo"><img src="img/kit2-a7c.png" alt="Sony A7C"></div><div class="cap"><span>Camera Body</span><b dir="ltr">Sony A7C</b><small dir="ltr">Full Frame Mirrorless</small></div></li><li><div class="art photo"><img src="img/kit2-r5.png" alt="Canon EOS R5"></div><div class="cap"><span>Camera Body</span><b dir="ltr">Canon EOS R5</b><small dir="ltr">45MP Full Frame</small></div></li><li><div class="art photo"><img src="img/kit2-l14.png" alt="Sony FE 14mm"></div><div class="cap"><span>Camera Lens</span><b dir="ltr">Sony FE 14mm</b><small dir="ltr">F1.8 GM · Ultra Wide</small></div></li><li><div class="art photo"><img src="img/kit2-l50.png" alt="Sony FE 50mm"></div><div class="cap"><span>Camera Lens</span><b dir="ltr">Sony FE 50mm</b><small dir="ltr">F1.8 · Prime</small></div></li><li><div class="art photo"><img src="img/kit2-l2470.png" alt="Sony FE 24–70mm"></div><div class="cap"><span>Camera Lens</span><b dir="ltr">Sony FE 24–70mm</b><small dir="ltr">F2.8 GM II · Zoom</small></div></li><li><div class="art photo"><img src="img/kit2-l70200.png" alt="Sony FE 70–200mm"></div><div class="cap"><span>Camera Lens</span><b dir="ltr">Sony FE 70–200mm</b><small dir="ltr">F2.8 GM OSS II · Telephoto</small></div></li><li><div class="art photo"><img src="img/kit2-c70200.png" alt="Canon EF 70–200mm"></div><div class="cap"><span>Camera Lens</span><b dir="ltr">Canon EF 70–200mm</b><small dir="ltr">L Series · Image Stabilizer</small></div></li><li><div class="art photo"><img src="img/kit2-l85.png" alt="Sony FE 85mm"></div><div class="cap"><span>Camera Lens</span><b dir="ltr">Sony FE 85mm</b><small dir="ltr">F1.4 GM · Portrait Prime</small></div></li><li><div class="art photo"><img src="img/kit-led.png" alt="LED Video Light"></div><div class="cap"><span>Lighting</span><b dir="ltr">LED Video Light</b><small dir="ltr">Continuous Light</small></div></li><li><div class="art photo"><img src="img/kit2-y500s.png" alt="ZSYB Y500S LED video light"></div><div class="cap"><span>Lighting</span><b dir="ltr">ZSYB Y500S</b><small dir="ltr">LED Video Light</small></div></li><li><div class="art photo"><img src="img/kit-softbox.png" alt="Softbox"></div><div class="cap"><span>Lighting</span><b dir="ltr">Softbox</b><small dir="ltr">Diffused Studio Lighting</small></div></li><li><div class="art photo"><img src="img/kit-uwpd.png" alt="Wireless Microphone"></div><div class="cap"><span>Audio</span><b dir="ltr">Wireless Microphone</b><small dir="ltr">Sony UWP-D Series</small></div></li><li><div class="art photo"><img src="img/kit-shotgun.png" alt="Shotgun Microphone"></div><div class="cap"><span>Audio</span><b dir="ltr">Shotgun Microphone</b><small dir="ltr">RØDE · On-Camera</small></div></li><li><div class="art photo"><img src="img/kit2-rs5.png" alt="DJI RS 5"></div><div class="cap"><span>Gimbal</span><b dir="ltr">DJI RS 5</b><small dir="ltr">3-Axis Gimbal Stabilizer</small></div></li><li><div class="art photo"><img src="img/kit2-rs4pro.png" alt="DJI RS 4 Pro"></div><div class="cap"><span>Gimbal</span><b dir="ltr">DJI RS 4 Pro</b><small dir="ltr">3-Axis Gimbal Stabilizer</small></div></li></ul></div></div></div></section>
+<script>
+(()=>{const box=document.querySelector('.gslide'),track=box.firstElementChild,n=track.children.length;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+[...track.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c)});
+let x=0,last=0,seen=false,drag=null;
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);
+const paint=()=>{const half=track.children[n].offsetLeft-track.children[0].offsetLeft;x=((x%half)+half)%half;track.style.transform=`translate3d(${-x}px,0,0)`};
+box.addEventListener('pointerdown',e=>{if(e.button)return;drag={p:e.clientX};box.classList.add('drag')});
+box.addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('pointermove',e=>{if(!drag)return;x-=e.clientX-drag.p;drag.p=e.clientX;paint()});
+const drop=()=>{drag=null;box.classList.remove('drag')};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){x+=244;paint()}else if(e.key==='ArrowLeft'){x-=244;paint()}});
+box.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x+=e.deltaX;paint()}},{passive:false});
+(function run(now){const dt=last?Math.min(64,now-last):0;last=now||0;if(seen&&!drag&&!still){x+=dt*.038;paint()}requestAnimationFrame(run)})()})();
+</script>
+</main>
+<footer class="wrap">© 2026 Istiak Al Islam Zarif</footer>
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;color:var(--ink);text-align:center}dialog::backdrop{background:rgba(3,4,8,.94)}
+dialog img{max-width:94vw;max-height:82vh;display:block;margin:auto}dialog button{background:#151a29;color:#fff;border:1px solid var(--line);padding:10px 20px;margin:12px 4px;cursor:pointer}
+</style>
+<dialog id="box" aria-label="Photo viewer"><img alt=""><button data-d="-1">← আগের</button><button data-d="0">বন্ধ</button><button data-d="1">পরের →</button></dialog>
+<script>
+const r=document.getElementById('reveal');
+const look=e=>{const b=r.getBoundingClientRect();r.style.setProperty('--x',e.clientX-b.left+'px');r.style.setProperty('--y',e.clientY-b.top+'px');r.classList.add('on')};
+r.addEventListener('pointermove',look);r.addEventListener('pointerdown',look);
+r.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')r.classList.remove('on')});
+const box=document.getElementById('box'),big=box.querySelector('img');let set=[],at=0;
+function show(i){at=(i+set.length)%set.length;big.src=set[at].dataset.full;big.alt=set[at].querySelector('img').alt}
+document.addEventListener('click',e=>{const p=e.target.closest('.ph');if(p){set=[...p.closest('.panel,section').querySelectorAll('.ph')];show(set.indexOf(p));box.showModal();return}
+const d=e.target.dataset.d;if(d==='0'||e.target===box)box.close();else if(d)show(at+ +d)});
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+</script><script>
+const ph=document.getElementById('photos'),panels=[...ph.querySelectorAll('.panel')],allBtn=ph.querySelector('.all');
+ph.querySelectorAll('.ph').forEach(b=>b.style.setProperty('--a',b.style.aspectRatio.split('/')[0]));
+function view(all){panels.forEach(p=>p.querySelector('.just').classList.toggle('strip',!all));allBtn.setAttribute('aria-pressed',all);allBtn.textContent=all?'ছোট করে দেখুন':'সব একসাথে দেখুন';ph.querySelectorAll('[data-go]').forEach(b=>b.hidden=all)}
+function tab(t){panels.forEach(p=>p.classList.toggle('on',p.id===t));ph.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+ph.addEventListener('click',e=>{const t=e.target.closest('[data-t]'),g=e.target.closest('[data-go]');if(t)tab(t.dataset.t);if(g){const s=ph.querySelector('.panel.on .just');s.scrollBy({left:g.dataset.go*s.clientWidth*.8*(document.dir==='rtl'?-1:1)})}if(e.target===allBtn){view(allBtn.getAttribute('aria-pressed')!=='true');if(allBtn.getAttribute('aria-pressed')==='false')ph.scrollIntoView()}});
+tab('heritage');view(false);
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#product"]')){e.preventDefault();tab('product');ph.scrollIntoView()}});
+</script><i class="fx s"></i><i class="fx r"></i><i class="fx d"></i>
+<script>
+(()=>{const clock=document.getElementById('clock');
+function tick(){const n=new Date();const l={bn:'bn-BD',ar:'ar-EG'}[document.documentElement.lang]||'en-US';clock.textContent=n.toLocaleDateString(l,{weekday:'short',day:'numeric',month:'short'})+'  '+n.toLocaleTimeString(l,{hour:'numeric',minute:'2-digit'})}
+tick();setInterval(tick,1000);
+const btn=document.getElementById('curBtn'),menu=document.getElementById('curMenu'),root=document.documentElement;
+function pick(c){root.classList.remove('cur-classic','cur-star','cur-ring');root.classList.add('cur-'+c);menu.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));try{localStorage.setItem('cursor',c)}catch(e){}}
+let saved;try{saved=localStorage.getItem('cursor')}catch(e){}pick(['classic','star','ring'].includes(saved)?saved:'classic');
+function open(o){menu.hidden=!o;btn.setAttribute('aria-expanded',o)}
+btn.addEventListener('click',()=>open(menu.hidden));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c)pick(c.dataset.c);else if(!e.target.closest('.tools'))open(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+const star=document.querySelector('.fx.s'),ring=document.querySelector('.fx.r'),dot=document.querySelector('.fx.d');
+let x=-99,y=-99,rx=-99,ry=-99,target=null;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const put=(el,a,b)=>el.style.transform=`translate(${a}px,${b}px)`;
+document.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;target=e.target.closest('a,button');ring.classList.toggle('big',!!target);put(star,x,y);put(dot,x,y)});
+(function loop(){let tx=x,ty=y;if(target){const b=target.getBoundingClientRect();if(b.width<160){tx=b.left+b.width/2;ty=b.top+b.height/2}}const k=calm?1:.22;rx+=(tx-rx)*k;ry+=(ty-ry)*k;put(ring,rx,ry);requestAnimationFrame(loop)})();
+const f=document.getElementById('ask');
+function text(){const d=new FormData(f);return `নাম: ${d.get('name')}\nইমেইল: ${d.get('email')}\nফোন: ${d.get('phone')}\nকাজ: ${d.get('job')}\nবিস্তারিত: ${d.get('msg')}`}
+for(const id of ['sendWa','sendMail'])document.getElementById(id).addEventListener('click',e=>{if(!f.reportValidity()){e.preventDefault();return}
+const a=e.currentTarget,t=encodeURIComponent(text());
+a.href=id==='sendWa'?'https://wa.me/8801738674776?text='+t:'https://mail.google.com/mail/?view=cm&fs=1&to=istiak.zarif.bd@gmail.com&su='+encodeURIComponent('কাজের অনুরোধ: '+new FormData(f).get('job'))+'&body='+t});
+})();
+</script><style>
+.spark{position:fixed;left:0;top:0;width:15px;height:15px;margin:-7.5px;pointer-events:none;z-index:99;background:radial-gradient(circle,#fff 0 30%,#8fd0ff 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+html.cur-star .fx.s{filter:drop-shadow(0 0 6px #8fd0ff) drop-shadow(0 0 16px #4c86ff)}
+html.cur-star .ph,html.cur-star .vids a{transition:translate .18s ease-out}
+html.cur-star .mag-on{filter:brightness(1.25) drop-shadow(0 0 8px #8fd0ff) drop-shadow(0 0 18px #4c86ff);color:#fff}
+html.cur-star .ph.mag-on,html.cur-star .vids a.mag-on{filter:drop-shadow(0 0 8px #8fd0ff) drop-shadow(0 0 18px #4c86ff)}
+</style>
+
+<style>
+html.touching .fx.s{display:block!important;filter:drop-shadow(0 0 6px #8fd0ff) drop-shadow(0 0 14px #4c86ff)}
+html.touching .mag-on{filter:brightness(1.25) drop-shadow(0 0 8px #8fd0ff) drop-shadow(0 0 16px #4c86ff)}
+</style>
+<canvas id="trail" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98"></canvas>
+<script>
+(()=>{const c=document.getElementById('trail'),g=c.getContext('2d'),root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SEL='nav a,.btn,.tools button,.tabs button,.ctl button,.icons a,.vids a,.ph';
+const LIFE=420,SHOOT=200,HOLD=700;let pts=[],webs=[],cur=null,mx=0,my=0,last=0,run=false;
+function size(){const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)}size();addEventListener('resize',size);
+function spark(x,y,spread){const p=document.createElement('i');p.className='spark';document.body.appendChild(p);
+const dx=(Math.random()-.5)*spread,dy=(Math.random()-.4)*spread*.8,k=.6+Math.random();
+p.animate([{transform:`translate(${x}px,${y}px) scale(${k})`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) scale(0) rotate(90deg)`,opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>p.remove()}
+function release(){if(cur){cur.el.style.translate='';cur.el.classList.remove('mag-on');cur.web.end=performance.now();cur=null}}
+function stroke(path,w,color,alpha,blur){g.globalAlpha=alpha;g.lineWidth=w;g.strokeStyle=color;g.shadowColor='#2f7bff';g.shadowBlur=blur;g.stroke(path)}
+function drawWeb(w,now){const t=Math.min(1,(now-w.t)/SHOOT),age=now-w.t;
+let alpha=age<HOLD?1:Math.max(.3,1-(age-HOLD)/300);if(w.end)alpha*=Math.max(0,1-(now-w.end)/260);
+if(alpha<=0||!w.el.isConnected)return false;
+const r=w.el.getBoundingClientRect(),o=w.end?w.from:{x:mx,y:my};if(!w.end)w.from={x:mx,y:my};
+const anchors=[[r.left,r.top],[r.left+r.width/2,r.top],[r.right,r.top],[r.right,r.bottom],[r.left+r.width/2,r.bottom],[r.left,r.bottom]]
+.sort((p,q)=>Math.atan2(p[1]-o.y,p[0]-o.x)-Math.atan2(q[1]-o.y,q[0]-o.x));
+const path=new Path2D(),ends=anchors.map(p=>[o.x+(p[0]-o.x)*t,o.y+(p[1]-o.y)*t]);
+ends.forEach(e=>{path.moveTo(o.x,o.y);path.lineTo(e[0],e[1])});
+for(const f of [.3,.55,.8])for(let i=1;i<ends.length;i++){const p=ends[i-1],q=ends[i],
+ax=o.x+(p[0]-o.x)*f,ay=o.y+(p[1]-o.y)*f,bx=o.x+(q[0]-o.x)*f,by=o.y+(q[1]-o.y)*f;
+path.moveTo(ax,ay);path.quadraticCurveTo(o.x+((ax+bx)/2-o.x)*.82,o.y+((ay+by)/2-o.y)*.82,bx,by)}
+stroke(path,3,'#4c86ff',alpha*.5,10);stroke(path,1,'#eef6ff',alpha*.9,4);return true}
+function trail(width,color,blur){const now=performance.now();for(let i=1;i<pts.length;i++){const p=pts[i-1],q=pts[i],k=Math.max(0,1-(now-q.t)/LIFE),path=new Path2D();
+path.moveTo(p.x,p.y);path.lineTo(q.x,q.y);stroke(path,width*k+.5,color,k,blur)}}
+function draw(){g.clearRect(0,0,innerWidth,innerHeight);const now=performance.now();pts=pts.filter(p=>now-p.t<LIFE);g.lineCap='round';
+webs=webs.filter(w=>drawWeb(w,now));trail(16,'#2f7bff',22);trail(8,'#8fd0ff',12);trail(3.5,'#ffffff',8);
+if(pts.length||webs.length)requestAnimationFrame(draw);else run=false}
+function find(x,y){let best=null,dist=60;document.querySelectorAll(SEL).forEach(el=>{const r=el.getBoundingClientRect();if(!r.width)return;
+let d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));
+const own=cur&&cur.el===el;if(own)d-=18;if(d<dist){dist=d;best={el,r}}});return best}
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!root.classList.contains('cur-star')||document.querySelector('dialog[open]')){release();return}
+mx=e.clientX;my=e.clientY;const now=performance.now(),hit=find(mx,my);
+if(!hit)release();else{if(!cur||cur.el!==hit.el){const prev=cur&&cur.el.getBoundingClientRect();release();
+const web={el:hit.el,t:now,from:{x:mx,y:my}};webs.push(web);cur={el:hit.el,web};hit.el.classList.add('mag-on');
+if(!calm){const tx=hit.r.left+hit.r.width/2,ty=hit.r.top+hit.r.height/2,sx=prev?prev.left+prev.width/2:mx,sy=prev?prev.top+prev.height/2:my;
+for(let n=0;n<=24;n++)spark(sx+(tx-sx)*n/24,sy+(ty-sy)*n/24,28)}}
+if(!calm){const r=hit.r,cl=(v,m)=>Math.max(-m,Math.min(m,v)),own=(hit.el.style.translate||'0px 0px').split(' ').map(parseFloat);
+const cx=r.left+r.width/2-(own[0]||0),cy=r.top+r.height/2-(own[1]||0);hit.el.style.translate=`${cl((mx-cx)*.3,16)}px ${cl((my-cy)*.3,12)}px`}}
+if(!calm){pts.push({x:mx,y:my,t:now});if(now-last>16){last=now;for(let n=0;n<3;n++)spark(mx,my,44)}}
+if(!run){run=true;requestAnimationFrame(draw)}});
+document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')release()});
+addEventListener('scroll',()=>{if(!touched)release()},{passive:true});
+document.addEventListener('click',()=>{if(!touched){release();webs=[]}});
+/* phones and tablets: the same star, light trail, sparks and web follow the finger, whatever cursor is saved */
+const tip=document.querySelector('.fx.s');let touched=false,off=0;
+function finger(e,first){const t=e.touches[0];if(!t||calm||document.querySelector('dialog[open]'))return;
+touched=true;clearTimeout(off);mx=t.clientX;my=t.clientY;const now=performance.now();if(first)pts=[];
+root.classList.add('touching');tip.style.transform=`translate(${mx}px,${my}px)`;
+pts.push({x:mx,y:my,t:now});if(first){for(let n=0;n<16;n++)spark(mx,my,90)}else if(now-last>32){last=now;for(let n=0;n<2;n++)spark(mx,my,44)}
+const hit=find(mx,my);if(!hit)release();else if(!cur||cur.el!==hit.el){release();const web={el:hit.el,t:now,from:{x:mx,y:my}};webs.push(web);cur={el:hit.el,web};hit.el.classList.add('mag-on')}
+if(!run){run=true;requestAnimationFrame(draw)}}
+function lift(){clearTimeout(off);off=setTimeout(()=>{release();root.classList.remove('touching')},500)}
+addEventListener('touchstart',e=>finger(e,true),{passive:true});addEventListener('touchmove',e=>finger(e,false),{passive:true});
+addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',lift,{passive:true});})();
+</script>
+<style>
+#design .grid{gap:20px 14px;align-items:start}#design figcaption b{font-size:17px;line-height:1.35}
+#design .grid.t{grid-template-columns:repeat(6,minmax(0,1fr))}#design .grid.t figure{grid-column:span 2}#design .grid.t figure:nth-child(-n+4){grid-column:span 3}
+#design .grid.p{display:flex;flex-wrap:nowrap;margin-bottom:0}#design .grid.p figure{flex:var(--a,.8) 1 0;min-width:0}
+#design .grid.p .ph{aspect-ratio:var(--a,.8)}#design .grid.p .ph img{width:100%;height:100%}
+@media(max-width:760px){#design .grid.t{grid-template-columns:1fr}#design .grid.t figure,#design .grid.t figure:nth-child(-n+4){grid-column:auto}#design .grid.p{flex-wrap:wrap}#design .grid.p figure{flex:var(--a,.8) 1 40%}}
+</style>
+<script>
+document.querySelectorAll('#design .grid.p img').forEach(i=>{const fit=()=>{if(i.naturalWidth)i.closest('figure').style.setProperty('--a',(i.naturalWidth/i.naturalHeight).toFixed(4))};i.loading='eager';i.complete?fit():i.addEventListener('load',fit)});
+</script>
+<style>
+#vbox{width:min(640px,calc(100vw - 32px));max-height:88vh;overflow:auto;padding:0;background:#111625;color:var(--ink);border:2px solid var(--blue)}
+#vbox::backdrop{background:#000c}#vbox img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#vbox .in{padding:20px 22px 24px;font-family:'Hind Siliguri',sans-serif}#vbox h3{margin:0 0 4px;font-size:26px}
+#vbox .meta{color:var(--mute);font-size:14px;margin:0 0 12px}#vbox .syn{white-space:pre-line;font-size:17px}
+#vbox .x{position:absolute;right:8px;top:8px;width:38px;height:38px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+</style>
+<dialog id="vbox" aria-labelledby="vTitle"><button type="button" class="x" aria-label="বন্ধ করুন">×</button><img alt=""><div class="in"><h3 id="vTitle"></h3><p class="meta credit"></p><p class="meta views"></p><p class="syn"></p><a class="btn" target="_blank" rel="noopener">ভিডিওটি দেখুন</a></div></dialog>
+<script>
+(()=>{
+/* synopsis and view count per video link; fill in as the owner supplies them */
+const INFO={
+'https://youtu.be/-1e3rNc0SuE':{syn:'',views:'',asOf:''},
+'https://www.facebook.com/share/v/1Cq5edNtAX/':{syn:'',views:'',asOf:''},
+'https://www.facebook.com/share/v/1DEu6CV2ij/':{syn:'',views:'',asOf:''},
+'https://www.facebook.com/share/r/1ANrNRT9ti/':{syn:'',views:'',asOf:''},
+'https://www.facebook.com/share/v/1TAxwd5xPu/':{syn:'',views:'',asOf:''}};
+const box=document.getElementById('vbox'),q=s=>box.querySelector(s);
+document.querySelectorAll('.vids a').forEach(a=>a.addEventListener('click',e=>{const i=INFO[a.getAttribute('href')];if(!i)return;e.preventDefault();
+const img=a.querySelector('img'),sp=[...a.querySelectorAll('span')].pop();
+q('img').src=img.src;q('img').alt=img.alt;q('h3').textContent=a.querySelector('b').textContent;
+q('.credit').textContent=sp?sp.textContent.replace(/\s*·[^·]*(YouTube|يوتيوب)[^·]*$/,''):'';
+q('.views').textContent=i.views?`ভিউ: ${i.views} (${i.asOf} পর্যন্ত)`:'';q('.views').hidden=!i.views;
+q('.syn').textContent=i.syn||'সিনোপসিস শীঘ্রই যোগ হবে।';q('a.btn').href=a.href;box.showModal()}));
+box.addEventListener('click',e=>{if(e.target===box||e.target.closest('.x'))box.close()});
+})();
+</script>
+<style>
+#me{width:100%;height:100%;max-width:100%;max-height:100%;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+#me{text-align:left}#me .cv img{height:auto!important;max-height:none!important}#me .wrap{padding-block:20px 60px;max-width:1040px}#me .back{font:inherit;color:var(--ink);background:none;border:2px solid var(--blue);padding:8px 18px;cursor:pointer}
+#me .top{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:36px;margin-top:24px;align-items:start}
+#me .face{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border:2px solid var(--ink);box-shadow:12px 12px 0 var(--blue)}
+#me h2{font-size:clamp(36px,6vw,64px);margin-bottom:12px}#me .bn{font-family:'Hind Siliguri',sans-serif;font-size:19px;line-height:1.7}
+#me h3{margin:40px 0 14px}#me .cv img{display:block;width:100%;max-width:800px;margin:0 auto 16px;background:#fff}
+#me .ig{display:inline-block;margin-top:16px}
+@media(max-width:760px){#me .top{grid-template-columns:1fr}}
+</style>
+<dialog id="me" aria-labelledby="meTitle"><div class="wrap">
+<button type="button" class="back">← ফিরে যান</button>
+<div class="top"><img class="face" src="img/me.jpg" alt="Istiak Al Islam Zarif">
+<div><h2 id="meTitle">About Me</h2><div class="bn">
+<p>আমি ইশতিয়াক আল ইসলাম জারিফ, ঢাকায় থাকি। আমার কাজের দুটো দিক: মানুষ নিয়ে কাজ, আর গল্প নিয়ে কাজ।</p>
+<p>পেশাগত দিকে আমি হিউম্যান রিসোর্স ও অপারেশনস নিয়ে কাজ করেছি: নিয়োগ, কর্মী ব্যবস্থাপনা, টিম সমন্বয় ও ভলান্টিয়ার ম্যানেজমেন্ট।</p>
+<p>সৃজনশীল দিকে আমি ফিল্ম ও ডকুমেন্টারি বানাই, সিনেমাটোগ্রাফি ও ভিডিও এডিটিং করি, পোস্টার ও থাম্বনেইল ডিজাইন করি আর ছবি তুলি। The Art of Creation নামের তিন মাসের আবাসিক ট্রেনিংয়ে এসব বিষয় শিখেছি।</p></div>
+<div class="icons"><a class="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=istiak.zarif.bd@gmail.com" target="_blank" rel="noopener" aria-label="Gmail-এ মেইল করুন" title="Gmail-এ মেইল করুন"><i><img src="img/gmail.png" alt=""></i>Gmail</a><a class="chat" href="https://wa.me/8801738674776" target="_blank" rel="noopener" aria-label="WhatsApp-এ মেসেজ দিন" title="WhatsApp-এ মেসেজ দিন"><i><img src="img/whatsapp.png" alt=""></i>WhatsApp</a><a class="work" href="https://www.linkedin.com/in/istiak-al-islam-zarif-1432b5264/" target="_blank" rel="noopener" aria-label="LinkedIn প্রোফাইল দেখুন" title="LinkedIn প্রোফাইল দেখুন"><i><img src="img/linkedin.png" alt=""></i>LinkedIn</a></div>
+<a class="btn alt ig" href="https://www.instagram.com/istiak_zarif/" target="_blank" rel="noopener">Instagram</a>
+</div></div>
+<h3>Curriculum Vitae</h3>
+<p><button type="button" class="btn" id="cvDl" style="font:inherit;font-weight:700;color:var(--ink);cursor:pointer" hidden>সিভি ডাউনলোড করুন (PDF)</button> <span id="cvMsg" role="status"></span></p>
+<div class="cv"><img src="img/cv-1.jpg" alt="সিভি, পাতা 1" loading="lazy"><img src="img/cv-2.jpg" alt="সিভি, পাতা 2" loading="lazy"></div>
+</div></dialog>
+<script>
+(()=>{const me=document.getElementById('me');
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#about"],.moreme')){e.preventDefault();me.showModal();me.scrollTop=0}});
+me.querySelector('.back').addEventListener('click',()=>me.close())})();
+</script>
+<script>
+(async()=>{const dl=await window.claude?.use?.('downloads');if(!dl){const b=document.getElementById('cvDl');b.hidden=false;b.addEventListener('click',()=>{const l=document.createElement('a');l.href='Istiak-Al-Islam-Zarif-CV.pdf';l.download='';l.click()});return}
+const b=document.getElementById('cvDl'),m=document.getElementById('cvMsg');b.hidden=false;
+b.addEventListener('click',async()=>{m.textContent='';try{const r=await fetch('Istiak-Al-Islam-Zarif-CV.pdf');if(!r.ok)throw 0;await dl.save({filename:'Istiak-Al-Islam-Zarif-CV.pdf',data:await r.blob()})}catch(e){m.textContent='ডাউনলোড হয়নি।'}})})();
+</script>
+<style>
+#lang{font:inherit;font-size:14px;color:var(--ink);background:#171c2e;border:1px solid var(--line);border-radius:8px;height:34px;padding:0 6px;cursor:pointer}
+html.cur-star #lang,html.cur-ring #lang{cursor:pointer!important}
+html[lang=bn] body,html[lang=bn] :is(button,input,select,textarea,.bn){font-family:'Hind Siliguri',sans-serif!important}
+[dir=rtl] body,[dir=rtl] :is(button,input,select,textarea,.bn,h3,b,p){font-family:'Amiri','Noto Naskh Arabic',serif!important}[dir=rtl] h2,[dir=rtl] h1{font-family:Anton,'Amiri',serif}
+[dir=rtl] #curMenu{right:auto;left:0}[dir=rtl] #me,[dir=rtl] #vbox{text-align:right}[dir=rtl] #vbox .x{right:auto;left:8px}
+[dir=rtl] .reveal span{left:auto;right:12px}[dir=rtl] .ctl .all{margin-left:0;margin-right:auto}
+@media(max-width:820px){[dir=rtl] #curMenu{left:auto;right:0}}
+input[type=email],input[type=tel]{direction:ltr}[dir=rtl] input[type=email],[dir=rtl] input[type=tel]{text-align:right}
+</style>
+<script>
+(()=>{const D={"টেক্সট অ্যানিমেশন": ["টেক্সট অ্যানিমেশন", "Text Animation", "تحريك النص"], "শাইখ আহমদুল্লাহ": ["শাইখ আহমদুল্লাহ", "Shaykh Ahmadullah", "الشيخ أحمد الله"], "আপনার নামাজ নিয়ে কোনো অভিযোগ আছে?": ["আপনার নামাজ নিয়ে কোনো অভিযোগ আছে?", "Do you have a complaint about your prayer?", "هل لديك شكوى بشأن صلاتك؟"], "টেক্সট মোশন": ["টেক্সট মোশন", "Text Motion", "تحريك النصوص"], "YouTube-এ দেখুন": ["YouTube-এ দেখুন", "Watch on YouTube", "شاهد على يوتيوب"], "টেক্সট মোশন ১": ["টেক্সট মোশন ১", "Text Motion 1", "تحريك النصوص ١"], "শাইখ আহমদুল্লাহ": ["শাইখ আহমদুল্লাহ", "Text Motion 2", "تحريك النصوص ٢"], "YouTube-এ দেখুন": ["YouTube-এ দেখুন", "Watch on YouTube", "شاهد على يوتيوب"], "YouTube শর্টস": ["YouTube শর্টস", "YouTube Short", "يوتيوب شورتس"], "প্রমোশনাল ভিডিও": ["প্রমোশনাল ভিডিও", "Promotional video", "فيديو ترويجي"], "প্রমোশনাল রিল": ["প্রমোশনাল রিল", "Promotional Reels", "مقاطع ترويجية"], "প্রমোশনাল কাজ। শুট ও এডিট দুটোই ফোনে।": ["প্রমোশনাল কাজ। শুট ও এডিট দুটোই ফোনে।", "Promotional work, shot and edited on a phone.", "أعمال ترويجية، صُوّرت ومُنتجت بالهاتف."], "Instagram-এ দেখুন": ["Instagram-এ দেখুন", "Watch on Instagram", "شاهد على إنستغرام"], "ফোনে শুট ও এডিট": ["ফোনে শুট ও এডিট", "Shot & edited on phone", "تصوير ومونتاج بالهاتف"], "রিল ১": ["রিল ১", "Reel 1", "مقطع ١"], "রিল ২": ["রিল ২", "Reel 2", "مقطع ٢"], "রিল ৩": ["রিল ৩", "Reel 3", "مقطع ٣"], "রিল ৪": ["রিল ৪", "Reel 4", "مقطع ٤"], "রিল ৫": ["রিল ৫", "Reel 5", "مقطع ٥"], "সুপার রবিবার — প্রোমো মোশন": ["সুপার রবিবার — প্রোমো মোশন", "Super Sunday — Promo Motion", "الأحد الممتاز — موشن ترويجي"], "রবি · মোশন গ্রাফিক্স · সাউন্ডের জন্য আনমিউট করুন": ["রবি · মোশন গ্রাফিক্স · সাউন্ডের জন্য আনমিউট করুন", "Robi · Motion Graphics · unmute for sound", "روبي · موشن جرافيك · ألغِ كتم الصوت للاستماع"], "অটো পে — এল-বার মোশন": ["অটো পে — এল-বার মোশন", "Auto Pay — L-bar Motion", "الدفع التلقائي — موشن شريط L"], "আস-সুন্নাহ ফাউন্ডেশন · মোশন গ্রাফিক্স": ["আস-সুন্নাহ ফাউন্ডেশন · মোশন গ্রাফিক্স", "As-Sunnah Foundation · Motion Graphics", "مؤسسة السنة · موشن جرافيك"], "মোশন": ["মোশন", "Motion", "الموشن"], "টেক্সট মোশনসহ আমার বিভিন্ন ধরনের মোশন কাজ।": ["টেক্সট মোশনসহ আমার বিভিন্ন ধরনের মোশন কাজ।", "My motion work, including text motion.", "أعمالي في الموشن، ومنها تحريك النصوص."], "টেক্সট মোশন": ["টেক্সট মোশন", "Text Motion", "تحريك النصوص"], "মোশন গ্রাফিক্স": ["মোশন গ্রাফিক্স", "Motion Graphics", "موشن جرافيك"], "লোগো অ্যানিমেশন": ["লোগো অ্যানিমেশন", "Logo Animation", "تحريك الشعارات"], "কাজ শীঘ্রই যুক্ত হবে": ["কাজ শীঘ্রই যুক্ত হবে", "Work coming soon", "الأعمال قريباً"], "যেসব প্রতিষ্ঠান ও সংগঠনের সাথে আমার পথচলা।": ["যেসব প্রতিষ্ঠান ও সংগঠনের সাথে আমার পথচলা।", "Companies and organisations I have been part of.", "الشركات والمنظمات التي كنت جزءاً منها."], "উপরে যান": ["উপরে যান", "Back to top", "العودة للأعلى"], "শব্দ চালু বা বন্ধ": ["শব্দ চালু বা বন্ধ", "Sound on or off", "تشغيل الصوت أو إيقافه"], "ক্যামেরা বডি": ["ক্যামেরা বডি", "Camera body", "هيكل الكاميرا"], "লেন্স": ["লেন্স", "Lenses", "العدسات"], "লাইটিং": ["লাইটিং", "Lighting", "الإضاءة"], "অডিও": ["অডিও", "Audio", "الصوت"], "প্রোডাকশন সরঞ্জাম": ["প্রোডাকশন সরঞ্জাম", "Production accessories", "ملحقات الإنتاج"], "আমার গিয়ার": ["আমার গিয়ার", "My Gear", "معداتي"], "ক্যামেরা, লাইট, অডিও ও প্রোডাকশনের যেসব সরঞ্জাম আমি ব্যবহার করেছি।": ["ক্যামেরা, লাইট, অডিও ও প্রোডাকশনের যেসব সরঞ্জাম আমি ব্যবহার করেছি।", "Camera, lighting, audio and production equipment I have used.", "معدات التصوير والإضاءة والصوت والإنتاج التي استخدمتها."], "যেসব সরঞ্জামে কাজ করেছি": ["যেসব সরঞ্জামে কাজ করেছি", "Equipment I've worked with", "معدات عملت بها"], "টেনে দেখুন": ["টেনে দেখুন", "Swipe to explore", "اسحب للاستكشاف"], "মিডিয়া ডিপার্টমেন্টে ইন্টার্ন": ["মিডিয়া ডিপার্টমেন্টে ইন্টার্ন", "Intern, Media Department", "متدرب في قسم الإعلام"], "৩ মাসের আবাসিক কোর্স": ["৩ মাসের আবাসিক কোর্স", "3-month residential course", "دورة داخلية لمدة 3 أشهر"], "যাদের সাথে কাজ করছি ও করেছি": ["যাদের সাথে কাজ করছি ও করেছি", "Who I work and have worked with", "جهات أعمل وعملت معها"], "ক্যামেরা": ["ক্যামেরা", "Camera", "الكاميرا"], "ভিডিও ও ছবি ধারণ": ["ভিডিও ও ছবি ধারণ", "Video and photo capture", "تصوير الفيديو والصور"], "লেন্স": ["লেন্স", "Lens", "العدسة"], "ইন্টারচেঞ্জেবল লেন্স": ["ইন্টারচেঞ্জেবল লেন্স", "Interchangeable lens", "عدسة قابلة للتبديل"], "ট্রাইপড": ["ট্রাইপড", "Tripod", "الحامل الثلاثي"], "স্থির ও মসৃণ শটের জন্য": ["স্থির ও মসৃণ শটের জন্য", "For steady, smooth shots", "للقطات ثابتة وسلسة"], "ওয়্যারলেস ভিডিও ট্রান্সমিটার": ["ওয়্যারলেস ভিডিও ট্রান্সমিটার", "Wireless video transmitter", "جهاز إرسال فيديو لاسلكي"], "দূরে লাইভ ফিড পাঠাতে": ["দূরে লাইভ ফিড পাঠাতে", "Sends a live feed", "لإرسال البث المباشر"], "হেডসেট": ["হেডসেট", "Headset", "سماعة الرأس"], "শুটিংয়ে টিমের সাথে যোগাযোগ": ["শুটিংয়ে টিমের সাথে যোগাযোগ", "Talking to the crew on a shoot", "للتواصل مع الفريق أثناء التصوير"], "কান্ট্রি ম্যানেজার ও হেড অব এইচআর": ["কান্ট্রি ম্যানেজার ও হেড অব এইচআর", "Country Manager and Head of HR", "المدير القطري ورئيس الموارد البشرية"], "সিনিয়র হিউম্যান রিসোর্স অফিসার": ["সিনিয়র হিউম্যান রিসোর্স অফিসার", "Senior Human Resources Officer", "مسؤول أول للموارد البشرية"], "এইচআর, ট্রেজারি ও পিআর": ["এইচআর, ট্রেজারি ও পিআর", "HR, Treasury and PR", "الموارد البشرية والخزينة والعلاقات العامة"], "ফাইন্যান্সিয়াল সেক্রেটারি": ["ফাইন্যান্সিয়াল সেক্রেটারি", "Financial Secretary", "الأمين المالي"], "গ্রাফিক্স ডিজাইনার": ["গ্রাফিক্স ডিজাইনার", "Graphics Designer", "مصمم جرافيك"], "আমার গিয়ার": ["আমার গিয়ার", "My Gear", "معداتي"], "যাদের সাথে কাজ করেছি": ["যাদের সাথে কাজ করেছি", "Who I have worked with", "جهات عملت معها"], "কাজে যে ধরনের সরঞ্জাম ব্যবহার করি।": ["কাজে যে ধরনের সরঞ্জাম ব্যবহার করি।", "The kind of equipment I use.", "نوع المعدات التي أستخدمها."], "প্রতিষ্ঠান ও সংগঠন, আর সেখানে আমার ভূমিকা।": ["প্রতিষ্ঠান ও সংগঠন, আর সেখানে আমার ভূমিকা।", "Companies and organisations, and my role there.", "الشركات والمنظمات ودوري فيها."], "গিয়ার": ["গিয়ার", "Gear", "المعدات"], "প্রতিষ্ঠান": ["প্রতিষ্ঠান", "Work", "العمل"], "Heritage": ["ঐতিহ্য", "Heritage", "التراث"], "Documentary": ["ডকুমেন্টারি", "Documentary", "وثائقي"], "Nature": ["প্রকৃতি", "Nature", "الطبيعة"], "জীবনযাত্রা": ["জীবনযাত্রা", "Street & Life", "الحياة اليومية"], "নদী ও সাগর": ["নদী ও সাগর", "River & Sea", "النهر والبحر"], "পাখি ও প্রাণী": ["পাখি ও প্রাণী", "Birds & Animals", "الطيور والحيوانات"], "শহর ও স্টিল লাইফ": ["শহর ও স্টিল লাইফ", "City & Still Life", "المدينة والطبيعة الصامتة"], "Product": ["প্রোডাক্ট", "Product", "المنتجات"], "Product Photography": ["প্রোডাক্ট ফটোগ্রাফি", "Product Photography", "تصوير المنتجات"], "পণ্যের ছবি, বিজ্ঞাপন ও ক্যাটালগের জন্য।": ["পণ্যের ছবি, বিজ্ঞাপন ও ক্যাটালগের জন্য।", "Product images for ads and catalogues.", "صور للمنتجات للإعلانات والكتالوجات."], "সব প্রোডাক্ট ছবি দেখুন": ["সব প্রোডাক্ট ছবি দেখুন", "See all product photos", "شاهد كل صور المنتجات"], "প্রোডাক্ট ফটোগ্রাফি উইথ AI": ["প্রোডাক্ট ফটোগ্রাফি উইথ AI", "Product photography with AI", "تصوير المنتجات بالذكاء الاصطناعي"],"আদর্শ মুসলমান হতে ৭টি কাজ": ["আদর্শ মুসলমান হতে ৭টি কাজ", "7 things to do to be an ideal Muslim", "سبعة أعمال لتكون مسلماً مثالياً"], "Open design: আদর্শ মুসলমান হতে ৭টি কাজ": ["ডিজাইন খুলুন: আদর্শ মুসলমান হতে ৭টি কাজ", "Open design: 7 things to do to be an ideal Muslim", "افتح التصميم: سبعة أعمال لتكون مسلماً مثالياً"], "আদর্শ মুসলমান হতে ৭টি কাজ Video thumbnail": ["আদর্শ মুসলমান হতে ৭টি কাজ ভিডিও থাম্বনেইল", "7 things to do to be an ideal Muslim, video thumbnail", "سبعة أعمال لتكون مسلماً مثالياً، صورة مصغرة"],"About": ["পরিচিতি", "About", "نبذة عني"], "Design": ["ডিজাইন", "Design", "التصميم"], "Videos": ["ভিডিও", "Videos", "الفيديوهات"], "Photos": ["ছবি", "Photos", "الصور"], "Contact": ["যোগাযোগ", "Contact", "تواصل"], "মাউস কার্সার": ["মাউস কার্সার", "Mouse cursor", "مؤشر الفأرة"], "Mac classic": ["ম্যাক ক্লাসিক", "Mac classic", "ماك الكلاسيكي"], "Star of light": ["আলোর তারা", "Star of light", "نجمة الضوء"], "Magnetic ring": ["চুম্বক রিং", "Magnetic ring", "حلقة مغناطيسية"], "একটা বেছে নিয়ে মাউস নাড়ান। আপনার পছন্দ মনে রাখা হবে।": ["একটা বেছে নিয়ে মাউস নাড়ান। আপনার পছন্দ মনে রাখা হবে।", "Pick one and move the mouse. Your choice is remembered.", "اختر واحداً وحرّك الفأرة. سيتم حفظ اختيارك."], "Filmmaker · Documentary Maker · Poster & Thumbnail Designer · Photographer": ["ফিল্মমেকার · ডকুমেন্টারি নির্মাতা · পোস্টার ও থাম্বনেইল ডিজাইনার · ফটোগ্রাফার", "Filmmaker · Documentary Maker · Poster & Thumbnail Designer · Photographer", "صانع أفلام · مخرج أفلام وثائقية · مصمم ملصقات وصور مصغرة · مصور فوتوغرافي"], "প্রতিটা ফ্রেমে একটা গল্প।": ["প্রতিটা ফ্রেমে একটা গল্প।", "A story in every frame.", "في كل إطار حكاية."], "আমার কাজ দেখুন": ["আমার কাজ দেখুন", "See my work", "شاهد أعمالي"], "যোগাযোগ করুন": ["যোগাযোগ করুন", "Get in touch", "تواصل معي"], "মাউস বা আঙুল নাড়ান — ফ্রেমের পেছনে দেখুন": ["মাউস বা আঙুল নাড়ান — ফ্রেমের পেছনে দেখুন", "Move your mouse or finger to see behind the frame", "حرّك الفأرة أو إصبعك لترى ما خلف الإطار"], "I write, shoot, edit and direct films and documentaries, design thumbnails and posters in Bangla and English, and photograph landscapes, birds and street scenes.": ["আমি ফিল্ম ও ডকুমেন্টারি লিখি, শুট, এডিট ও পরিচালনা করি, বাংলা ও ইংরেজিতে থাম্বনেইল ও পোস্টার ডিজাইন করি, আর প্রকৃতি, পাখি ও পথের দৃশ্যের ছবি তুলি।", "I write, shoot, edit and direct films and documentaries, design thumbnails and posters in Bangla and English, and photograph landscapes, birds and street scenes.", "أكتب الأفلام العادية والوثائقية وأصورها وأمنتجها وأخرجها، وأصمم الصور المصغرة والملصقات بالبنغالية والإنجليزية، وأصور المناظر الطبيعية والطيور ومشاهد الشارع."], "Direction": ["পরিচালনা", "Direction", "الإخراج"], "Script Writing": ["স্ক্রিপ্ট লেখা", "Script Writing", "كتابة السيناريو"], "Cinematography": ["সিনেমাটোগ্রাফি", "Cinematography", "التصوير السينمائي"], "Video Editing": ["ভিডিও এডিটিং", "Video Editing", "مونتاج الفيديو"], "Motion Graphics": ["মোশন গ্রাফিক্স", "Motion Graphics", "الرسوم المتحركة"], "Poster & Thumbnail Design": ["পোস্টার ও থাম্বনেইল ডিজাইন", "Poster & Thumbnail Design", "تصميم الملصقات والصور المصغرة"], "Photography": ["ফটোগ্রাফি", "Photography", "التصوير الفوتوغرافي"], "আমার সম্পর্কে ও সিভি": ["আমার সম্পর্কে ও সিভি", "About me & CV", "نبذة عني وسيرتي الذاتية"], "Design & Films": ["ডিজাইন ও ফিল্ম", "Design & Films", "التصميم والأفلام"], "Thumbnails, posters and social designs.": ["থাম্বনেইল, পোস্টার ও সোশ্যাল মিডিয়া ডিজাইন।", "Thumbnails, posters and social designs.", "صور مصغرة وملصقات وتصاميم للتواصل الاجتماعي."], "Thumbnails": ["থাম্বনেইল", "Thumbnails", "الصور المصغرة"], "দাদা-নাতির চোখ ভেজানো গল্প": ["দাদা-নাতির চোখ ভেজানো গল্প", "The grandfather and grandson story that brings tears", "قصة الجد وحفيده المؤثرة"], "বাবা-মা হলেই সব মাফ?": ["বাবা-মা হলেই সব মাফ?", "Does being a parent excuse everything?", "هل كون المرء أباً أو أماً يبرر كل شيء؟"], "৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির": ["৫ ওয়াক্ত সালাতের পরের দুআ ও যিকির", "Duas and dhikr after the five daily prayers", "أدعية وأذكار ما بعد الصلوات الخمس"], "যাত্রা": ["যাত্রা", "Journey", "الرحلة"], "বাবা": ["বাবা", "Baba (Father)", "بابا"], "এনামুলের জীবন যাত্রা": ["এনামুলের জীবন যাত্রা", "Enamul's Life Journey", "رحلة حياة إنعام الحق"], "প্রকাশকের চোখে ইসলামী বইমেলা ২০২৬": ["প্রকাশকের চোখে ইসলামী বইমেলা ২০২৬", "Islamic Book Fair 2026 through publishers’ eyes", "معرض الكتاب الإسلامي 2026 بعيون الناشرين"], "রাতের শেষ আমল": ["রাতের শেষ আমল", "The last deeds of the night", "آخر أعمال الليل"], "স্বপ্ন থেকে বাস্তবতা। আমার পথচলার গল্প": ["স্বপ্ন থেকে বাস্তবতা। আমার পথচলার গল্প", "From dream to reality: my journey", "من الحلم إلى الواقع: قصة مسيرتي"], "কী হচ্ছে এখানে?": ["কী হচ্ছে এখানে?", "What's happening here?", "ماذا يحدث هنا؟"], "ক্রিয়েটিভ ডিরেক্টর": ["ক্রিয়েটিভ ডিরেক্টর", "Creative Director", "المدير الإبداعي"], "কী করেছেন?": ["কী করেছেন?", "What did you do?", "ماذا فعلت؟"], "সেলফ ইন্ট্রোডাকশন": ["সেলফ ইন্ট্রোডাকশন", "Self Introduction", "التعريف بالنفس"], "চপস্টিক চ্যালেঞ্জ": ["চপস্টিক চ্যালেঞ্জ", "Chopstick Challenge", "تحدي عيدان الطعام"], "Video thumbnail": ["ভিডিও থাম্বনেইল", "Video thumbnail", "صورة مصغرة لفيديو"], "Documentary thumbnail": ["ডকুমেন্টারি থাম্বনেইল", "Documentary thumbnail", "صورة مصغرة لفيلم وثائقي"], "Film · story, direction, editing": ["ফিল্ম · গল্প, পরিচালনা, এডিটিং", "Film · story, direction, editing", "فيلم · القصة والإخراج والمونتاج"], "Presented by As-Sunnah Foundation": ["নিবেদনে আস-সুন্নাহ ফাউন্ডেশন", "Presented by As-Sunnah Foundation", "تقديم مؤسسة السنة"], "Book promotion banner": ["বই প্রচারণার ব্যানার", "Book promotion banner", "لافتة ترويجية لكتاب"], "Posters & Social Designs": ["পোস্টার ও সোশ্যাল ডিজাইন", "Posters & Social Designs", "الملصقات وتصاميم التواصل"], "Social post": ["সোশ্যাল পোস্ট", "Social post", "منشور اجتماعي"], "Reels thumbnail": ["রিলস থাম্বনেইল", "Reels thumbnail", "صورة مصغرة لمقطع ريلز"], "Documentary poster": ["ডকুমেন্টারি পোস্টার", "Documentary poster", "ملصق فيلم وثائقي"], "Book promotion poster": ["বই প্রচারণার পোস্টার", "Book promotion poster", "ملصق ترويجي لكتاب"], "ইউটিউব ও ফেসবুকে প্রকাশিত কাজ।": ["ইউটিউব ও ফেসবুকে প্রকাশিত কাজ।", "Work published on YouTube and Facebook.", "أعمال منشورة على يوتيوب وفيسبوك."], "Scripting · Cinematography · Video Editing · Poster · Thumbnail Design · YouTube-এ দেখুন": ["স্ক্রিপ্ট · সিনেমাটোগ্রাফি · ভিডিও এডিটিং · পোস্টার · থাম্বনেইল ডিজাইন · YouTube-এ দেখুন", "Scripting · Cinematography · Video Editing · Poster · Thumbnail Design · Watch on YouTube", "السيناريو · التصوير · المونتاج · الملصق · الصورة المصغرة · شاهد على يوتيوب"], "Script · Cinematography · Poster · Thumbnail": ["স্ক্রিপ্ট · সিনেমাটোগ্রাফি · পোস্টার · থাম্বনেইল", "Script · Cinematography · Poster · Thumbnail", "السيناريو · التصوير · الملصق · الصورة المصغرة"], "Script · Cinematography · Sound Design · Poster": ["স্ক্রিপ্ট · সিনেমাটোগ্রাফি · সাউন্ড ডিজাইন · পোস্টার", "Script · Cinematography · Sound Design · Poster", "السيناريو · التصوير · تصميم الصوت · الملصق"], "Scripting · Cinematography · Video Editing · Poster · Thumbnail Design · Reel": ["স্ক্রিপ্ট · সিনেমাটোগ্রাফি · ভিডিও এডিটিং · পোস্টার · থাম্বনেইল ডিজাইন · রিল", "Scripting · Cinematography · Video Editing · Poster · Thumbnail Design · Reel", "السيناريو · التصوير · المونتاج · الملصق · الصورة المصغرة · ريلز"], "Editing · Poster · Thumbnail · Graphics · Lighting": ["এডিটিং · পোস্টার · থাম্বনেইল · গ্রাফিক্স · লাইটিং", "Editing · Poster · Thumbnail · Graphics · Lighting", "المونتاج · الملصق · الصورة المصغرة · الجرافيكس · الإضاءة"], "পাশে টেনে বা তীর চেপে দেখুন। বড় করে দেখতে ছবিতে ক্লিক করুন।": ["পাশে টেনে বা তীর চেপে দেখুন। বড় করে দেখতে ছবিতে ক্লিক করুন।", "Swipe or use the arrows. Click a photo to enlarge it.", "اسحب أو استخدم الأسهم. انقر على الصورة لتكبيرها."], "Portrait": ["পোর্ট্রেট", "Portrait", "عمودية"], "Landscape": ["ল্যান্ডস্কেপ", "Landscape", "أفقية"], "Square": ["বর্গাকার", "Square", "مربعة"], "সব একসাথে দেখুন": ["সব একসাথে দেখুন", "See all at once", "عرض الكل"], "ছোট করে দেখুন": ["ছোট করে দেখুন", "Show less", "عرض أقل"], "আপনার প্রজেক্টের কথা বলুন।": ["আপনার প্রজেক্টের কথা বলুন।", "Tell me about your project.", "حدّثني عن مشروعك."], "কাজের অনুরোধ পাঠান": ["কাজের অনুরোধ পাঠান", "Send a work request", "أرسل طلب عمل"], "ফর্মটা পূরণ করে WhatsApp বা Email বাটন চাপুন। লেখাটা তৈরি হয়ে যাবে, সেখানে Send চাপলেই পৌঁছে যাবে।": ["ফর্মটা পূরণ করে WhatsApp বা Email বাটন চাপুন। লেখাটা তৈরি হয়ে যাবে, সেখানে Send চাপলেই পৌঁছে যাবে।", "Fill in the form, then press WhatsApp or Email. Your message is prepared for you; it reaches me once you press Send there.", "املأ النموذج ثم اضغط على واتساب أو البريد. تُجهَّز رسالتك تلقائياً وتصلني بعد الضغط على «إرسال» هناك."], "আপনার নাম": ["আপনার নাম", "Your name", "اسمك"], "আপনার ইমেইল": ["আপনার ইমেইল", "Your email", "بريدك الإلكتروني"], "ফোন নম্বর": ["ফোন নম্বর", "Phone number", "رقم الهاتف"], "কী কাজ চান": ["কী কাজ চান", "What work do you need?", "ما العمل المطلوب؟"], "বেছে নিন": ["বেছে নিন", "Choose one", "اختر"], "ফিল্ম / ডকুমেন্টারি": ["ফিল্ম / ডকুমেন্টারি", "Film / Documentary", "فيلم / وثائقي"], "ভিডিও এডিটিং": ["ভিডিও এডিটিং", "Video editing", "مونتاج فيديو"], "পোস্টার ডিজাইন": ["পোস্টার ডিজাইন", "Poster design", "تصميم ملصق"], "থাম্বনেইল ডিজাইন": ["থাম্বনেইল ডিজাইন", "Thumbnail design", "تصميم صورة مصغرة"], "ফটোগ্রাফি": ["ফটোগ্রাফি", "Photography", "تصوير فوتوغرافي"], "অন্য কিছু": ["অন্য কিছু", "Something else", "شيء آخر"], "বিস্তারিত": ["বিস্তারিত", "Details", "التفاصيل"], "WhatsApp-এ পাঠান": ["WhatsApp-এ পাঠান", "Send on WhatsApp", "أرسل عبر واتساب"], "Email-এ পাঠান": ["Email-এ পাঠান", "Send by Email", "أرسل بالبريد"], "← আগের": ["← আগের", "← Previous", "السابق →"], "বন্ধ": ["বন্ধ", "Close", "إغلاق"], "পরের →": ["পরের →", "Next →", "← التالي"], "ভিডিওটি দেখুন": ["ভিডিওটি দেখুন", "Watch the video", "شاهد الفيديو"], "← ফিরে যান": ["← ফিরে যান", "← Back", "رجوع →"], "About Me": ["আমার পরিচিতি", "About Me", "نبذة عني"], "আমি ইশতিয়াক আল ইসলাম জারিফ, ঢাকায় থাকি। আমার কাজের দুটো দিক: মানুষ নিয়ে কাজ, আর গল্প নিয়ে কাজ।": ["আমি ইশতিয়াক আল ইসলাম জারিফ, ঢাকায় থাকি। আমার কাজের দুটো দিক: মানুষ নিয়ে কাজ, আর গল্প নিয়ে কাজ।", "I am Istiak Al Islam Zarif, based in Dhaka. My work has two sides: working with people, and working with stories.", "أنا اشتياق الإسلام ظريف، أقيم في دكا. لعملي جانبان: العمل مع الناس، والعمل مع الحكايات."], "পেশাগত দিকে আমি হিউম্যান রিসোর্স ও অপারেশনস নিয়ে কাজ করেছি: নিয়োগ, কর্মী ব্যবস্থাপনা, টিম সমন্বয় ও ভলান্টিয়ার ম্যানেজমেন্ট।": ["পেশাগত দিকে আমি হিউম্যান রিসোর্স ও অপারেশনস নিয়ে কাজ করেছি: নিয়োগ, কর্মী ব্যবস্থাপনা, টিম সমন্বয় ও ভলান্টিয়ার ম্যানেজমেন্ট।", "Professionally, I have worked in human resources and operations: recruitment, employee administration, team coordination and volunteer management.", "مهنياً، عملت في الموارد البشرية والعمليات: التوظيف وإدارة الموظفين وتنسيق الفرق وإدارة المتطوعين."], "সৃজনশীল দিকে আমি ফিল্ম ও ডকুমেন্টারি বানাই, সিনেমাটোগ্রাফি ও ভিডিও এডিটিং করি, পোস্টার ও থাম্বনেইল ডিজাইন করি আর ছবি তুলি। The Art of Creation নামের তিন মাসের আবাসিক ট্রেনিংয়ে এসব বিষয় শিখেছি।": ["সৃজনশীল দিকে আমি ফিল্ম ও ডকুমেন্টারি বানাই, সিনেমাটোগ্রাফি ও ভিডিও এডিটিং করি, পোস্টার ও থাম্বনেইল ডিজাইন করি আর ছবি তুলি। The Art of Creation নামের তিন মাসের আবাসিক ট্রেনিংয়ে এসব বিষয় শিখেছি।", "On the creative side, I make films and documentaries, shoot and edit video, design posters and thumbnails, and take photographs. I learned these in The Art of Creation, a three-month residential training.", "وفي الجانب الإبداعي أصنع الأفلام العادية والوثائقية، وأصور الفيديو وأمنتجه، وأصمم الملصقات والصور المصغرة، وألتقط الصور. تعلمت ذلك في برنامج تدريبي مقيم مدته ثلاثة أشهر بعنوان The Art of Creation."], "Curriculum Vitae": ["জীবনবৃত্তান্ত (সিভি)", "Curriculum Vitae", "السيرة الذاتية"], "সিভি ডাউনলোড করুন (PDF)": ["সিভি ডাউনলোড করুন (PDF)", "Download CV (PDF)", "تنزيل السيرة الذاتية (PDF)"], "ডাউনলোড হয়নি।": ["ডাউনলোড হয়নি।", "Download failed.", "تعذّر التنزيل."], "সিনোপসিস শীঘ্রই যোগ হবে।": ["সিনোপসিস শীঘ্রই যোগ হবে।", "Synopsis coming soon.", "الملخص قريباً."], "মাউস কার্সার বদলান": ["মাউস কার্সার বদলান", "Change mouse cursor", "تغيير مؤشر الفأرة"], "আগের ছবি": ["আগের ছবি", "Previous photo", "الصورة السابقة"], "পরের ছবি": ["পরের ছবি", "Next photo", "الصورة التالية"], "Gmail-এ মেইল করুন": ["Gmail-এ মেইল করুন", "Send an email with Gmail", "أرسل بريداً عبر Gmail"], "WhatsApp-এ মেসেজ দিন": ["WhatsApp-এ মেসেজ দিন", "Message me on WhatsApp", "راسلني على واتساب"], "LinkedIn প্রোফাইল দেখুন": ["LinkedIn প্রোফাইল দেখুন", "View LinkedIn profile", "عرض الملف على لينكدإن"], "কাজটা কী, কবের মধ্যে লাগবে": ["কাজটা কী, কবের মধ্যে লাগবে", "What is the job, and when do you need it?", "ما هو العمل، ومتى تحتاجه؟"]},IDX={bn:0,en:1,ar:2},ATTR=['alt','aria-label','title','placeholder'],memo=new WeakMap(),sel=document.getElementById('lang');let lang='bn';
+const tr=v=>{const k=v.trim(),e=D[k];return e?v.replace(k,()=>e[IDX[lang]]):v};
+/* remember each node's original text, so switching languages always starts from it */
+function set(node,key,cur,write){let m=memo.get(node);if(!m)memo.set(node,m={});let r=m[key];if(!r||cur!==r.out)r=m[key]={src:cur};r.out=tr(r.src);if(r.out!==cur)write(r.out)}
+const text=n=>{if(!/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))set(n,'t',n.nodeValue,v=>n.nodeValue=v)};
+const attrs=el=>ATTR.forEach(a=>{const v=el.getAttribute(a);if(v!==null)set(el,a,v,x=>el.setAttribute(a,x))});
+function walk(root){if(root.nodeType===3)return text(root);if(root.nodeType!==1)return;attrs(root);const w=document.createTreeWalker(root,5);let n;while(n=w.nextNode())n.nodeType===3?text(n):attrs(n)}
+function apply(l){lang=IDX[l]===undefined?'bn':l;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';sel.value=lang;walk(document.body);try{localStorage.setItem('lang',lang)}catch(e){}}
+new MutationObserver(list=>list.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target)})).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+sel.addEventListener('change',()=>apply(sel.value));
+let saved;try{saved=localStorage.getItem('lang')}catch(e){}apply(saved||'bn')})();
+</script>
+<style>
+</style>
+
+
+<style>
+/* gentle motion: each numbered block can be removed on its own */
+@media(prefers-reduced-motion:no-preference){
+main{overflow-x:clip}
+/* 2 hero photo slow zoom */ .introbg::before{animation:m-zoom 16s ease-in-out infinite alternate;transform-origin:65% 35%}
+/* 3 name shadow */ .introbg h1{animation:m-glow 5s ease-in-out infinite alternate}
+.vids .th i{animation:m-pulse 2.4s ease-in-out infinite}
+}
+@keyframes m-zoom{to{scale:1.07}}
+@keyframes m-glow{to{text-shadow:-6px -2px var(--blue),6px 4px var(--red)}}
+@keyframes m-pulse{50%{scale:1.12;box-shadow:0 0 0 10px #ffffff22}}
+</style>
+<script>
+/* 1 headings, cards and pictures rise in as they scroll into view */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+e.target.animate([{opacity:0,translate:'0 36px'},{opacity:1,translate:'0 0'}],{duration:700,delay:Math.min(n++,8)*90,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})},{threshold:.1});
+document.querySelectorAll('main h2,.sub,.skills li,#design figure,.vids a,.cards li,#ask,#contact .icons a,.reveal').forEach(el=>io.observe(el))})();
+</script>
+<div class="totop wrap"><button type="button" id="toTop">↑ <span>উপরে যান</span></button></div>
+<style>
+.brands{background:#fff;border-radius:22px;padding:18px 0;overflow:hidden}
+.mq{display:flex;width:max-content;animation:mq 42s linear infinite;will-change:transform}.mq.rev{animation-direction:reverse}
+.mq ul{display:flex;list-style:none;margin:0;padding:0}.mq li{display:grid;place-items:center;height:104px;padding:0 34px;min-width:200px}
+.mq img{max-height:84px;max-width:170px;display:block}.mq img.round{border-radius:50%}.mq img.soft{border-radius:14px}
+.mq b{color:#1f2937;font-size:19px;white-space:nowrap}
+.brands{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.gslide{overflow:hidden!important;touch-action:pan-y!important;cursor:grab}.gtrack{will-change:transform}.gtrack li{flex:none}
+.totop{display:flex;justify-content:center;padding-block:28px}
+#toTop{font:700 15px/1 inherit;color:#fff;padding:14px 24px;cursor:pointer}
+#sndBtn{min-width:38px;height:34px;cursor:pointer;color:#fff}
+.gtrack li{background-color:rgba(255,255,255,.08)}
+nav>div:not(.tools){column-gap:24px}nav .tools{margin-left:auto;gap:18px!important}
+.btn,.tabs button,figure.work,.vids a,#toTop,#ask input,#ask textarea{transition:translate .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,background-color .45s,opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+figure.work:hover,.vids a:hover,.btn:hover{translate:0 -4px}
+.gwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:48px;align-items:center}.gside{min-width:0}
+.ghead .kick{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--mute);margin:0 0 14px}
+#gear .ghead h2{text-transform:none;font-family:'Hanken Grotesk','Segoe UI',sans-serif;font-weight:600;font-size:clamp(46px,6.4vw,84px);line-height:.98;letter-spacing:-.03em;margin:0 0 20px}#gear .ghead h2::after{display:none}
+.ghead h2 i{font-family:'Instrument Serif','Playfair Display',Georgia,serif;font-weight:400}
+.gtrack .art.photo{background:#fff!important;padding:12px}.gtrack .art.photo img{width:100%;height:100%;max-height:none;object-fit:contain}
+.gtrack .cap span{text-transform:uppercase;letter-spacing:.08em}
+#gear .gbar{font-size:11px;font-weight:700;letter-spacing:.06em}
+@media(max-width:860px){.gwrap{grid-template-columns:minmax(0,1fr);gap:26px}}
+.gtrack li .art{background:#fff!important;border:0!important;height:150px;padding:14px;display:grid;place-items:center}
+.gtrack .art em{font:700 19px/1.25 'Hanken Grotesk','Segoe UI',sans-serif;color:#1a1f2e;font-style:normal;letter-spacing:0;text-align:center;text-shadow:none}
+.gtrack .art.photo img{width:auto!important;height:auto!important;max-width:150px!important;max-height:106px!important}
+.gtrack li .art,.gtrack li .art.photo{height:180px!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27230%27%20height%3D%27180%27%3E%3Cpath%20d%3D%27M0%200L120.0%200.0M0%200L114.1%2037.1M0%200L97.1%2070.5M0%200L70.5%2097.1M0%200L37.1%20114.1M0%200L0.0%20120.0M30.0%200.0Q24.9%203.9%2028.5%209.3Q22.5%2011.4%2024.3%2017.6Q17.8%2017.8%2017.6%2024.3Q11.4%2022.5%209.3%2028.5Q3.9%2024.9%200.0%2030.0M56.0%200.0Q46.5%207.4%2053.3%2017.3Q41.9%2021.4%2045.3%2032.9Q33.3%2033.3%2032.9%2045.3Q21.4%2041.9%2017.3%2053.3Q7.4%2046.5%200.0%2056.0M84.0%200.0Q69.7%2011.0%2079.9%2026.0Q62.9%2032.0%2068.0%2049.4Q49.9%2049.9%2049.4%2068.0Q32.0%2062.9%2026.0%2079.9Q11.0%2069.7%200.0%2084.0M114.0%200.0Q94.6%2015.0%20108.4%2035.2Q85.3%2043.5%2092.2%2067.0Q67.7%2067.7%2067.0%2092.2Q43.5%2085.3%2035.2%20108.4Q15.0%2094.6%200.0%20114.0%27%20fill%3D%27none%27%20stroke%3D%27%23ff6b78%27%20stroke-width%3D%271%27/%3E%3Cpath%20d%3D%27M230%20180L110.0%20180.0M230%20180L115.9%20142.9M230%20180L132.9%20109.5M230%20180L159.5%2082.9M230%20180L192.9%2065.9M230%20180L230.0%2060.0M200.0%20180.0Q205.1%20176.1%20201.5%20170.7Q207.5%20168.6%20205.7%20162.4Q212.2%20162.2%20212.4%20155.7Q218.6%20157.5%20220.7%20151.5Q226.1%20155.1%20230.0%20150.0M174.0%20180.0Q183.5%20172.6%20176.7%20162.7Q188.1%20158.6%20184.7%20147.1Q196.7%20146.7%20197.1%20134.7Q208.6%20138.1%20212.7%20126.7Q222.6%20133.5%20230.0%20124.0M146.0%20180.0Q160.3%20169.0%20150.1%20154.0Q167.1%20148.0%20162.0%20130.6Q180.1%20130.1%20180.6%20112.0Q198.0%20117.1%20204.0%20100.1Q219.0%20110.3%20230.0%2096.0M116.0%20180.0Q135.4%20165.0%20121.6%20144.8Q144.7%20136.5%20137.8%20113.0Q162.3%20112.3%20163.0%2087.8Q186.5%2094.7%20194.8%2071.6Q215.0%2085.4%20230.0%2066.0%27%20fill%3D%27none%27%20stroke%3D%27%236f95ff%27%20stroke-width%3D%271%27/%3E%3C/svg%3E") center/cover,radial-gradient(ellipse 62% 60% at 50% 52%,#fff 55%,rgba(255,255,255,.72) 75%,transparent 100%),linear-gradient(135deg,#7d0f20,#141a33 50%,#12327f)!important}
+.gtrack .art em{color:#10162a!important}.gtrack .art.photo img{max-width:160px!important;max-height:132px!important;min-height:104px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
+.gtrack .cap small{display:block;margin-top:4px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flatlay{position:relative;margin:0 0 48px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.2);box-shadow:14px 14px 0 -4px rgba(36,87,230,.55),-14px -14px 0 -4px rgba(227,38,58,.55)}
+.flatlay img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.flatlay:hover img{transform:scale(1.04)}
+
+.gtrack li .art,.gtrack li .art.photo{background:#fff!important;position:relative;overflow:hidden;isolation:isolate}
+.gtrack .art::before{content:"";position:absolute;width:300px;height:300px;left:50%;top:50%;margin:-150px 0 0 -150px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%20300%27%3E%3Cpath%20d%3D%27M150%20150L300.0%20150.0M150%20150L279.9%20225.0M150%20150L225.0%20279.9M150%20150L150.0%20300.0M150%20150L75.0%20279.9M150%20150L20.1%20225.0M150%20150L0.0%20150.0M150%20150L20.1%2075.0M150%20150L75.0%2020.1M150%20150L150.0%200.0M150%20150L225.0%2020.1M150%20150L279.9%2075.0M178.0%20150.0Q173.3%20156.2%20174.2%20164.0Q167.0%20167.0%20164.0%20174.2Q156.2%20173.3%20150.0%20178.0Q143.8%20173.3%20136.0%20174.2Q133.0%20167.0%20125.8%20164.0Q126.7%20156.2%20122.0%20150.0Q126.7%20143.8%20125.8%20136.0Q133.0%20133.0%20136.0%20125.8Q143.8%20126.7%20150.0%20122.0Q156.2%20126.7%20164.0%20125.8Q167.0%20133.0%20174.2%20136.0Q173.3%20143.8%20178.0%20150.0M202.0%20150.0Q193.2%20161.6%20195.0%20176.0Q181.6%20181.6%20176.0%20195.0Q161.6%20193.2%20150.0%20202.0Q138.4%20193.2%20124.0%20195.0Q118.4%20181.6%20105.0%20176.0Q106.8%20161.6%2098.0%20150.0Q106.8%20138.4%20105.0%20124.0Q118.4%20118.4%20124.0%20105.0Q138.4%20106.8%20150.0%2098.0Q161.6%20106.8%20176.0%20105.0Q181.6%20118.4%20195.0%20124.0Q193.2%20138.4%20202.0%20150.0M230.0%20150.0Q216.5%20167.8%20219.3%20190.0Q198.6%20198.6%20190.0%20219.3Q167.8%20216.5%20150.0%20230.0Q132.2%20216.5%20110.0%20219.3Q101.4%20198.6%2080.7%20190.0Q83.5%20167.8%2070.0%20150.0Q83.5%20132.2%2080.7%20110.0Q101.4%20101.4%20110.0%2080.7Q132.2%2083.5%20150.0%2070.0Q167.8%2083.5%20190.0%2080.7Q198.6%20101.4%20219.3%20110.0Q216.5%20132.2%20230.0%20150.0M262.0%20150.0Q243.0%20174.9%20247.0%20206.0Q218.1%20218.1%20206.0%20247.0Q174.9%20243.0%20150.0%20262.0Q125.1%20243.0%2094.0%20247.0Q81.9%20218.1%2053.0%20206.0Q57.0%20174.9%2038.0%20150.0Q57.0%20125.1%2053.0%2094.0Q81.9%2081.9%2094.0%2053.0Q125.1%2057.0%20150.0%2038.0Q174.9%2057.0%20206.0%2053.0Q218.1%2081.9%20247.0%2094.0Q243.0%20125.1%20262.0%20150.0M296.0%20150.0Q271.3%20182.5%20276.4%20223.0Q238.8%20238.8%20223.0%20276.4Q182.5%20271.3%20150.0%20296.0Q117.5%20271.3%2077.0%20276.4Q61.2%20238.8%2023.6%20223.0Q28.7%20182.5%204.0%20150.0Q28.7%20117.5%2023.6%2077.0Q61.2%2061.2%2077.0%2023.6Q117.5%2028.7%20150.0%204.0Q182.5%2028.7%20223.0%2023.6Q238.8%2061.2%20276.4%2077.0Q271.3%20117.5%20296.0%20150.0%27%20fill%3D%27none%27%20stroke%3D%27%23000000%27%20stroke-width%3D%271.3%27/%3E%3C/svg%3E") center/contain no-repeat;opacity:.62;z-index:-1}
+.gtrack .art::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(214,222,240,.35),transparent);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.gtrack .art::before{animation:gspin 40s linear infinite}.gtrack .art::after{animation:gshine 5.5s ease-in-out infinite}.gtrack .art.photo img{animation:gfloat 4.5s ease-in-out infinite}}
+@keyframes gspin{to{rotate:360deg}}@keyframes gshine{0%,45%{left:-60%}100%{left:120%}}@keyframes gfloat{50%{translate:0 -5px}}
+.gtrack li{width:280px!important}.gtrack li .art,.gtrack li .art.photo{height:230px!important;padding:10px!important}
+.gtrack .art.photo img{width:100%!important;height:100%!important;max-width:100%!important;max-height:206px!important;min-height:0;object-fit:contain}
+.gtrack .art.photo img{width:auto!important;height:auto!important;max-width:200px!important;max-height:180px!important;min-width:130px}
+.gtrack .art.photo img{width:auto!important;height:auto!important;max-width:190px!important;max-height:185px!important;min-width:0}
+.cards.motion li{border-radius:18px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.mwork{margin:0 0 22px;max-width:900px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.mwork video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}.mwork figcaption{padding:14px 16px}.mwork figcaption b{display:block}.mwork figcaption span{color:var(--mute);font-size:14px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:22px}
+.mgrid .mwork{margin:0;max-width:none}.mwork.sq video{aspect-ratio:1/1}@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.reels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.reels a{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;aspect-ratio:9/13;padding:14px;border-radius:18px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(227,38,58,.5),rgba(20,26,51,.7) 50%,rgba(36,87,230,.55));transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+.reels a:hover,.reels a:focus-visible{translate:0 -5px}.reels i{margin:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
+.reels span{font-size:13px;opacity:.85}.reels em{font-style:normal;font-size:13px;font-weight:700}
+/* frosted glass */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(40vw 40vw at 8% 30%,rgba(36,87,230,.22),transparent 70%),radial-gradient(38vw 38vw at 92% 62%,rgba(227,38,58,.18),transparent 70%),radial-gradient(34vw 34vw at 40% 98%,rgba(120,90,255,.16),transparent 70%)}
+.btn,.tabs button,.tools button,.tools select,.gtrack li,figure.work,.vids a,#ask input,#ask select,#ask textarea,#toTop,.ctl button{border-radius:18px!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.35)}
+.btn,.tabs button,.tools button,figure.work,#ask input,#ask textarea,#toTop,.ctl button{background-color:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.btn:not(.alt),.tabs button[aria-selected=true]{background-color:rgba(227,38,58,.72)!important}
+figure.work,.gtrack li,.vids a{overflow:hidden}figure.work figcaption{padding-inline:14px}
+#me,#vbox{border-radius:24px;border:1px solid rgba(255,255,255,.2);background-color:rgba(16,20,34,.82);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%)}
+/* liquid glass */
+.btn,.tabs button,.tools button,.tools select,figure.work,.vids a,.reels a,.cards li,.mwork,.gtrack li,#toTop,#ask input,#ask select,#ask textarea,.ctl button{
+border-radius:22px!important;border:1px solid rgba(255,255,255,.22)!important;
+background-image:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.12))!important;
+box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 22px rgba(255,255,255,.07),0 14px 38px rgba(0,0,0,.42)!important}
+.btn,.tabs button,figure.work,.vids a,.reels a,.cards li,.mwork,#toTop{-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}
+.reels a{background-color:rgba(255,255,255,.08)}
+.btn,.tabs button,.tools button,#toTop{border-radius:999px!important}
+/* compact reel rows until real thumbnails arrive */
+.reels{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.reels a{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-items:center;aspect-ratio:auto;padding:14px 16px}
+.reels i{grid-row:1/3;margin:0;width:44px;height:44px;background:linear-gradient(135deg,#e3263a,#2457e6)}
+.reels b{grid-column:2;grid-row:1}.reels span{grid-column:2;grid-row:2}.reels em{grid-column:3;grid-row:1/3;font-size:0}.reels em::after{content:"↗";font-size:18px}
+.cards.motion li.tm a{display:block;color:inherit;text-decoration:none}.cards.motion li.tm i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-bottom:12px;font-style:normal;color:#fff;background:linear-gradient(135deg,#e3263a,#2457e6)}
+.cards.motion li.tm b,.cards.motion li.tm span{display:block}
+.ytgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-bottom:22px}.ytgrid .mwork{margin:0;max-width:none}
+.yt a,.yt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;background:linear-gradient(135deg,#7d0f20,#141a33 50%,#12327f)}
+.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt i{position:absolute;left:50%;top:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.5)}
+/* webs shoot out from their corner */
+@media(prefers-reduced-motion:no-preference){
+.web line,.web path{stroke-dasharray:1;animation:shoot 8s cubic-bezier(.22,.7,.2,1) infinite both}
+.web{stroke-opacity:.3}}
+@keyframes shoot{0%{stroke-dashoffset:1;opacity:0}3%{opacity:1}22%{stroke-dashoffset:0}82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.burst{position:fixed;width:220px;height:220px;margin:-110px 0 0 -110px;pointer-events:none;z-index:99;fill:none;stroke:#dbe8ff;stroke-width:1.4;filter:drop-shadow(0 0 5px #4c86ff)}
+.burst *{stroke-dasharray:1;animation:web-out .75s ease-out both}
+@keyframes web-out{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+</style>
+<script>
+(()=>{
+document.querySelectorAll('.web').forEach(w=>{w.querySelectorAll('line').forEach(e=>e.setAttribute('pathLength','1'));
+w.querySelectorAll('path').forEach((e,i)=>{e.setAttribute('pathLength','1');e.style.animationDelay=(.35+i*.18)+'s'})});
+document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+let ac=null,out=null,noise=null;
+function init(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();out=ac.createDynamicsCompressor();const m=ac.createGain();m.gain.value=.9;out.connect(m).connect(ac.destination);
+noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!=='running')ac.resume()}
+['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,init,{capture:true,passive:true}));
+const live=()=>ac&&ac.state==='running'&&!document.hidden;
+function env(g,at,vol,att,dur){g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+att);g.gain.exponentialRampToValueAtTime(.0001,at+dur)}
+function tone(at,f0,f1,dur,vol,att){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+dur);env(g,at,vol,att,dur);o.connect(g).connect(out);o.start(at);o.stop(at+dur+.02)}
+function hiss(at,kind,f0,f1,q,dur,vol,att){const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;f.type=kind;f.Q.value=q;f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+dur);env(g,at,vol,att,dur);n.connect(f).connect(g).connect(out);n.start(at,0,dur+.02)}
+/* heartbeat: muffled "lub" then a shorter, higher "dub" */
+function valve(at,f,dur,v){tone(at,f*1.25,f*.8,dur,v,.022);tone(at,f*2.3,f*1.5,dur*.7,v*.28,.02);hiss(at,'lowpass',190,80,.7,dur,v*.9,.018)}
+let hb=0,wt=0;
+function heart(){if(!live()||ac.currentTime<hb)return;const n=ac.currentTime+.02;hb=n+1.3;[[0,1],[.86,.75]].forEach(([d,k])=>{valve(n+d,52,.17,.55*k);valve(n+d+.29,70,.12,.36*k)})}
+function whoosh(){if(!live()||ac.currentTime<wt)return;const n=ac.currentTime;wt=n+1.4;hiss(n,'bandpass',220,900,.8,1.1,.045,.5)}
+/* underwater ambience: slow, rolling low noise */
+let sea=null;
+function ambience(){if(sea||!ac)return;const sr=ac.sampleRate,len=sr*8,x=sr,raw=new Float32Array(len+x);let y=0;for(let i=0;i<len+x;i++){y=(y+.02*(Math.random()*2-1))/1.02;raw[i]=y*3}
+const buf=ac.createBuffer(1,len,sr),d=buf.getChannelData(0);d.set(raw.subarray(0,len));for(let i=0;i<x;i++){const k=i/x;d[i]=raw[i]*k+raw[len+i]*(1-k)}
+sea=ac.createBufferSource();sea.buffer=buf;sea.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;f.type='lowpass';f.frequency.value=480;f.Q.value=.6;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+4);
+[[.09,170,f.frequency],[.13,.05,g.gain]].forEach(([hz,amt,to])=>{const o=ac.createOscillator(),m=ac.createGain();o.frequency.value=hz;m.gain.value=amt;o.connect(m).connect(to);o.start()});
+sea.connect(f).connect(g).connect(out);sea.start()}
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
+function burst(x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');
+s.setAttribute('class','burst');s.setAttribute('viewBox','-110 -110 220 220');s.setAttribute('aria-hidden','true');
+const P=(a,r)=>[(Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1)];let h='';
+for(let i=0;i<10;i++){const [px,py]=P(i*Math.PI/5,105);h+=`<line x1="0" y1="0" x2="${px}" y2="${py}" pathLength="1"/>`}
+[30,58,86].forEach((r,k)=>{let d='M'+P(0,r);for(let i=0;i<10;i++)d+=' Q'+P((i+.5)*Math.PI/5,r*.82)+' '+P((i+1)*Math.PI/5,r);h+=`<path d="${d}" pathLength="1" style="animation-delay:${.08+k*.07}s"/>`});
+s.innerHTML=h;s.style.left=x+'px';s.style.top=y+'px';(document.querySelector('dialog[open]')||document.body).appendChild(s);setTimeout(()=>s.remove(),1100)}
+document.addEventListener('click',e=>{if(!e.isTrusted||e.target.closest('input,textarea,select'))return;init();const go=()=>{ambience();heart()};
+if(live())go();else if(ac)ac.resume().then(go);if(e.clientX||e.clientY)burst(e.clientX,e.clientY)},true);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)whoosh()}),{threshold:.2});
+document.querySelectorAll('main h2,#design h3,.brands,.gslide').forEach(h=>io.observe(h));
+})();
+</script>
+<script>
+/* where YouTube is reachable (thumbnail loaded), play inside the page; otherwise the link opens YouTube */
+document.querySelectorAll('a[data-yt]').forEach(a=>a.addEventListener('click',e=>{const img=a.querySelector('img');if(!img||!img.naturalWidth)return;e.preventDefault();
+const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=a.getAttribute('aria-label');a.replaceWith(f)}));
+</script>
+</body></html>
