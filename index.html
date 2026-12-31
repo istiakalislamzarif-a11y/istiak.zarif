@@ -294,8 +294,6 @@ html.cur-star .ph.mag-on,html.cur-star .vids a.mag-on{filter:drop-shadow(0 0 8px
 </style>
 
 <style>
-html.touching .fx.s{display:block!important;filter:drop-shadow(0 0 6px #8fd0ff) drop-shadow(0 0 14px #4c86ff)}
-html.touching .mag-on{filter:brightness(1.25) drop-shadow(0 0 8px #8fd0ff) drop-shadow(0 0 16px #4c86ff)}
 </style>
 <canvas id="trail" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:98"></canvas>
 <script>
@@ -340,19 +338,9 @@ const cx=r.left+r.width/2-(own[0]||0),cy=r.top+r.height/2-(own[1]||0);hit.el.sty
 if(!calm){pts.push({x:mx,y:my,t:now});if(now-last>16){last=now;for(let n=0;n<3;n++)spark(mx,my,44)}}
 if(!run){run=true;requestAnimationFrame(draw)}});
 document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')release()});
-addEventListener('scroll',()=>{if(!touched)release()},{passive:true});
-document.addEventListener('click',()=>{if(!touched){release();webs=[]}});
-/* phones and tablets: the same star, light trail, sparks and web follow the finger, whatever cursor is saved */
-const tip=document.querySelector('.fx.s');let touched=false,off=0;
-function finger(e,first){const t=e.touches[0];if(!t||calm||document.querySelector('dialog[open]'))return;
-touched=true;clearTimeout(off);mx=t.clientX;my=t.clientY;const now=performance.now();if(first)pts=[];
-root.classList.add('touching');tip.style.transform=`translate(${mx}px,${my}px)`;
-pts.push({x:mx,y:my,t:now});if(first){for(let n=0;n<16;n++)spark(mx,my,90)}else if(now-last>32){last=now;for(let n=0;n<2;n++)spark(mx,my,44)}
-const hit=find(mx,my);if(!hit)release();else if(!cur||cur.el!==hit.el){release();const web={el:hit.el,t:now,from:{x:mx,y:my}};webs.push(web);cur={el:hit.el,web};hit.el.classList.add('mag-on')}
-if(!run){run=true;requestAnimationFrame(draw)}}
-function lift(){clearTimeout(off);off=setTimeout(()=>{release();root.classList.remove('touching')},500)}
-addEventListener('touchstart',e=>finger(e,true),{passive:true});addEventListener('touchmove',e=>finger(e,false),{passive:true});
-addEventListener('touchend',lift,{passive:true});addEventListener('touchcancel',lift,{passive:true});})();
+addEventListener('scroll',release,{passive:true});
+document.addEventListener('click',()=>{release();webs=[]});
+})();
 </script>
 <style>
 #design .grid{gap:20px 14px;align-items:start}#design figcaption b{font-size:17px;line-height:1.35}
@@ -587,27 +575,31 @@ document.querySelectorAll('.web').forEach(w=>{w.querySelectorAll('line').forEach
 w.querySelectorAll('path').forEach((e,i)=>{e.setAttribute('pathLength','1');e.style.animationDelay=(.35+i*.18)+'s'})});
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 let ac=null,out=null,noise=null;
+const PHONE=matchMedia('(pointer:coarse)').matches;
 function init(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();out=ac.createDynamicsCompressor();const m=ac.createGain();m.gain.value=.9;out.connect(m).connect(ac.destination);
-noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!=='running')ac.resume()}
+noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(!videoOn&&ac.state!=='running')ac.resume()}
+let videoOn=false;
+addEventListener('vp',e=>{videoOn=e.detail;if(ac)videoOn?ac.suspend():ac.resume()});
 ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,init,{capture:true,passive:true}));
-const live=()=>ac&&ac.state==='running'&&!document.hidden;
+const live=()=>ac&&ac.state==='running'&&!document.hidden&&!videoOn;
 function env(g,at,vol,att,dur){g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+att);g.gain.exponentialRampToValueAtTime(.0001,at+dur)}
 function tone(at,f0,f1,dur,vol,att){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f1,at+dur);env(g,at,vol,att,dur);o.connect(g).connect(out);o.start(at);o.stop(at+dur+.02)}
 function hiss(at,kind,f0,f1,q,dur,vol,att){const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;f.type=kind;f.Q.value=q;f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+dur);env(g,at,vol,att,dur);n.connect(f).connect(g).connect(out);n.start(at,0,dur+.02)}
 /* heartbeat: muffled "lub" then a shorter, higher "dub" */
-function valve(at,f,dur,v){tone(at,f*1.25,f*.8,dur,v,.022);tone(at,f*2.3,f*1.5,dur*.7,v*.28,.02);hiss(at,'lowpass',190,80,.7,dur,v*.9,.018)}
+function valve(at,f,dur,v){tone(at,f*1.25,f*.8,dur,v,.022);tone(at,f*2.3,f*1.5,dur*.7,v*.28,.02);hiss(at,'lowpass',190,80,.7,dur,v*.9,.018);
+if(PHONE){tone(at,f*4.6,f*3,dur,v*.55,.012);tone(at,f*7,f*4.5,dur*.6,v*.22,.01);hiss(at,'bandpass',420,220,1,dur*.8,v*.7,.01)}}
 let hb=0,wt=0;
 function heart(){if(!live()||ac.currentTime<hb)return;const n=ac.currentTime+.02;hb=n+1.3;[[0,1],[.86,.75]].forEach(([d,k])=>{valve(n+d,52,.17,.55*k);valve(n+d+.29,70,.12,.36*k)})}
-function whoosh(){if(!live()||ac.currentTime<wt)return;const n=ac.currentTime;wt=n+1.4;hiss(n,'bandpass',220,900,.8,1.1,.045,.5)}
+function whoosh(){if(!live()||ac.currentTime<wt)return;const n=ac.currentTime;wt=n+1.4;hiss(n,'bandpass',PHONE?500:220,PHONE?1600:900,.8,1.1,PHONE?.07:.045,.5)}
 /* underwater ambience: slow, rolling low noise */
 let sea=null;
 function ambience(){if(sea||!ac)return;const sr=ac.sampleRate,len=sr*8,x=sr,raw=new Float32Array(len+x);let y=0;for(let i=0;i<len+x;i++){y=(y+.02*(Math.random()*2-1))/1.02;raw[i]=y*3}
 const buf=ac.createBuffer(1,len,sr),d=buf.getChannelData(0);d.set(raw.subarray(0,len));for(let i=0;i<x;i++){const k=i/x;d[i]=raw[i]*k+raw[len+i]*(1-k)}
-sea=ac.createBufferSource();sea.buffer=buf;sea.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;f.type='lowpass';f.frequency.value=480;f.Q.value=.6;
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+4);
+sea=ac.createBufferSource();sea.buffer=buf;sea.loop=true;const f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;f.type='lowpass';f.frequency.value=PHONE?1100:480;f.Q.value=.6;
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(PHONE?.14:.07,t+4);
 [[.09,170,f.frequency],[.13,.05,g.gain]].forEach(([hz,amt,to])=>{const o=ac.createOscillator(),m=ac.createGain();o.frequency.value=hz;m.gain.value=amt;o.connect(m).connect(to);o.start()});
 sea.connect(f).connect(g).connect(out);sea.start()}
-document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden||videoOn?ac.suspend():ac.resume()});
 function burst(x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const N='http://www.w3.org/2000/svg',s=document.createElementNS(N,'svg');
 s.setAttribute('class','burst');s.setAttribute('viewBox','-110 -110 220 220');s.setAttribute('aria-hidden','true');
 const P=(a,r)=>[(Math.cos(a)*r).toFixed(1),(Math.sin(a)*r).toFixed(1)];let h='';
@@ -615,7 +607,7 @@ for(let i=0;i<10;i++){const [px,py]=P(i*Math.PI/5,105);h+=`<line x1="0" y1="0" x
 [30,58,86].forEach((r,k)=>{let d='M'+P(0,r);for(let i=0;i<10;i++)d+=' Q'+P((i+.5)*Math.PI/5,r*.82)+' '+P((i+1)*Math.PI/5,r);h+=`<path d="${d}" pathLength="1" style="animation-delay:${.08+k*.07}s"/>`});
 s.innerHTML=h;s.style.left=x+'px';s.style.top=y+'px';(document.querySelector('dialog[open]')||document.body).appendChild(s);setTimeout(()=>s.remove(),1100)}
 document.addEventListener('click',e=>{if(!e.isTrusted||e.target.closest('input,textarea,select'))return;init();const go=()=>{ambience();heart()};
-if(live())go();else if(ac)ac.resume().then(go);if(e.clientX||e.clientY)burst(e.clientX,e.clientY)},true);
+if(live())go();else if(ac&&!videoOn)ac.resume().then(go);if(e.clientX||e.clientY)burst(e.clientX,e.clientY)},true);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)whoosh()}),{threshold:.2});
 document.querySelectorAll('main h2,#design h3,.brands,.gslide').forEach(h=>io.observe(h));
 })();
@@ -637,7 +629,7 @@ if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|watch\?v=))([\w-]{11})/))
 if(m=u.match(/instagram\.com\/(?:reel|p)\/([\w-]+)/))return{src:'https://www.instagram.com/reel/'+m[1]+'/embed/',r:9/16,ig:true};
 if(/facebook\.com\/(?!share\/).*(videos|reel|watch)/.test(u))return{src:'https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href='+encodeURIComponent(u),r:/reel/.test(u)?9/16:16/9};
 return null}
-function close(){if(!box)return;box.remove();box=null;document.documentElement.style.overflow='';if(last)last.focus();if(typeof ac!=='undefined'&&ac)ac.resume()}
+function close(){if(!box)return;box.remove();box=null;document.documentElement.style.overflow='';if(last)last.focus();dispatchEvent(new CustomEvent('vp',{detail:false}))}
 function size(el,v){const W=innerWidth-24,H=innerHeight-130;if(v.ig){el.style.width=Math.min(420,W)+'px';el.style.height=Math.min(760,H)+'px';return}
 const w=Math.min(W,1100,H*v.r);el.style.width=w+'px';el.style.height=w/v.r+'px'}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -649,7 +641,7 @@ const f=document.createElement('iframe');f.src=v.src;f.allow='autoplay; encrypte
 const o=document.createElement('a');o.href=a.href;o.target='_blank';o.rel='noopener';o.textContent='ভিডিও না চললে এখানে চাপুন';o.addEventListener('click',ev=>ev.stopPropagation());
 box.append(x,w,o);box.addEventListener('click',ev=>{if(ev.target===box)close()});
 document.body.append(box);document.documentElement.style.overflow='hidden';x.focus();
-if(typeof ac!=='undefined'&&ac)setTimeout(()=>{if(box)ac.suspend()},60)});
+dispatchEvent(new CustomEvent('vp',{detail:true}))});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('resize',()=>{if(box){const w=box.querySelector('.box'),v=info(last.href);size(w,v)}});
 })();
